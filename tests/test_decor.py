@@ -32,11 +32,12 @@ class DecorTest(unittest.TestCase):
         self.assertIn("TitleAlignment=Left", rc)
         self.assertGreaterEqual(int(re.search(r"ButtonHeight=(\d+)", rc).group(1)), 16)
 
-    def test_rounded_top_corners(self):
+    def test_square_top_corners(self):
+        # rounded corner pieces stuck out past the title bar ("anlamsız çıkıntı") → plain square frame
         s = self.read("decoration.svg")
         for gid in ("decoration-topleft", "decoration-topright", "decoration-inactive-topleft"):
             g = re.search(r'<g id="%s"[^>]*>(.*?)</g>' % gid, s).group(1)
-            self.assertIn(" A", g, gid)
+            self.assertNotIn(" A", g, gid)
 
 
 if __name__ == "__main__":

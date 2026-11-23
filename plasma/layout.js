@@ -1,6 +1,6 @@
 // Duman layout, step 1: the bar. Removes all panels and old desktop widgets.
 // (Desktop widgets are added by widgets.js after a plasmashell restart, so they never overlap.)
-var launchers = "applications:org.kde.dolphin.desktop,applications:kitty.desktop,applications:com.microsoft.VSCode.desktop,preferred://browser,applications:com.brave.Browser.flextop.brave-fmpnliohjhemenmnlpbfagaolkdacoja-Default.desktop,applications:com.brave.Browser.flextop.brave-gdfaincndogidkdcdkhapmbffkckdkhn-Default.desktop,applications:md.obsidian.Obsidian.desktop,applications:io.github.htulu07.Penguchat.desktop,applications:org.telegram.desktop.desktop,applications:com.spotify.Client.desktop,applications:steam.desktop";
+var launchers = "applications:org.kde.dolphin.desktop,applications:kitty.desktop,applications:com.microsoft.VSCode.desktop,preferred://browser,applications:com.anthropic.Claude.desktop,applications:com.brave.Browser.flextop.brave-gdfaincndogidkdcdkhapmbffkckdkhn-Default.desktop,applications:md.obsidian.Obsidian.desktop,applications:io.github.htulu07.Penguchat.desktop,applications:org.telegram.desktop.desktop,applications:com.spotify.Client.desktop,applications:steam.desktop";
 
 panels().forEach(function (p) { p.remove(); });
 
