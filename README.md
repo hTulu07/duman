@@ -8,7 +8,7 @@ black square cards, red `#d71921` with yellow `#ffc300`, dot-matrix numbers (Dot
   notifications, lock/power) and a dot-matrix clock.
 - **Desktop**: big dot clock, and Battery · Weather · System · Now Playing cards. Now Playing has a red Glyph strip
   that pulses while music plays; the pill's dot blinks when a notification arrives.
-- Window decoration (square frame, red close dot), Plasma theme, colour scheme, Papirus-Dark with grey folders,
+- Window decoration (square frame, red close dot), Plasma theme, colour scheme, icons (white line glyphs on round plates for the bar apps, greyscale Papirus for the rest, grey folders),
   wallpaper, kitty / zsh / starship / fastfetch, Zen browser.
 - Lock screen, splash, boot splash (Plymouth), boot menu (GRUB) and login screen.
 
@@ -25,7 +25,7 @@ python3 system/build.py && pkexec bash system/install.sh   # boot splash, boot m
 ## Tests
 
 ```bash
-python3 -m unittest tests/test_generate.py tests/test_decor.py tests/test_wallpaper.py
+python3 -m unittest tests/test_generate.py tests/test_decor.py tests/test_wallpaper.py tests/test_icons.py
 bash tests/test_backup_path.sh && bash tests/test_restore.sh
 ```
 
