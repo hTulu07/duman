@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Duman icon theme: Papirus-Dark with amber folders.
+"""Builds the Duman icon theme: Papirus-Dark with grey folders.
 
 Only folder-* / user-* names whose Papirus icon resolves to a "-blue" folder are shipped, recolored with the
 Duman accent. Everything else comes from Papirus-Dark through Inherits, so no other icon names can be hijacked."""
@@ -11,7 +11,7 @@ from palette import P
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.expanduser("~/.local/share/icons/Papirus-Dark")
 OUT = os.path.join(HERE, "Duman")
-RECOLOR = {"#5294e2": P["accent"], "#4877b1": P["accent_dark"], "#1d344f": P["accent_deep"]}
+RECOLOR = {"#5294e2": "#5a5a58", "#4877b1": "#3e3e3c", "#1d344f": "#262626"}
 NAME_OK = re.compile(r"^(folder|user)-.*\.svg$|^folder\.svg$")
 
 
@@ -61,7 +61,7 @@ def main():
     entries.append("[symbolic]\nContext=Places\nSize=16\nMinSize=8\nMaxSize=512\nType=Scalable\n")
     names = ",".join(f"{d}/places,{d}@2x/places" for d in dirs) + ",symbolic"
     with open(os.path.join(OUT, "index.theme"), "w") as f:
-        f.write("[Icon Theme]\nName=Duman\nComment=Papirus-Dark with Duman amber folders\n"
+        f.write("[Icon Theme]\nName=Duman\nComment=Papirus-Dark with Duman grey folders\n"
                 "Inherits=Papirus-Dark,breeze-dark,hicolor\nExample=folder\n"
                 f"Directories={names}\n\n" + "\n".join(entries))
     count = sum(len(fs) for _, _, fs in os.walk(OUT))
