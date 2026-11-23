@@ -6,7 +6,7 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Current song with album art; the card takes the album colour",
+        "Description": "Current song on a spinning record, Glyph strip while playing",
         "Icon": "preferences-desktop",
         "Id": "org.duman.widget.nowplaying",
         "License": "MIT",

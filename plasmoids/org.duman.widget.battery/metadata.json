@@ -6,11 +6,11 @@
             }
         ],
         "Category": "System Information",
-        "Description": "25 minute focus / 5 minute break timer with Do Not Disturb while you focus",
+        "Description": "Battery level with yellow segments",
         "Icon": "preferences-desktop",
-        "Id": "org.duman.widget.pomodoro",
+        "Id": "org.duman.widget.battery",
         "License": "MIT",
-        "Name": "Duman Pomodoro",
+        "Name": "Duman Battery",
         "Version": "1.0"
     },
     "KPackageStructure": "Plasma/Applet",

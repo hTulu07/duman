@@ -6,11 +6,11 @@
             }
         ],
         "Category": "Date and Time",
-        "Description": "Month at a glance",
+        "Description": "Large dot-matrix clock and date for the desktop",
         "Icon": "preferences-desktop",
-        "Id": "org.duman.widget.calendar",
+        "Id": "org.duman.widget.bigclock",
         "License": "MIT",
-        "Name": "Duman Calendar",
+        "Name": "Duman Big Clock",
         "Version": "1.0"
     },
     "KPackageStructure": "Plasma/Applet",

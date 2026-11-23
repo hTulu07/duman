@@ -6,7 +6,7 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Duman version, uptime and live CPU, memory, disk and battery",
+        "Description": "CPU and memory as dot rows, temperature",
         "Icon": "preferences-desktop",
         "Id": "org.duman.widget.system",
         "License": "MIT",
