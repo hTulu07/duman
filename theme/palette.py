@@ -1,31 +1,39 @@
 """Duman palette: the single source of truth for every generated file."""
 
 P = {
-    "bg": "#1c1a17",
-    "surface": "#211e1a",
-    "rail": "#14120f",
-    "line": "#2e2a24",
-    "line2": "#33302a",
-    "text": "#e8e2d6",
-    "dim": "#9a9282",
-    "muted": "#5a5246",
-    "accent": "#e0a04a",
-    # supporting shades (derived, not part of the spec table)
-    "view": "#171512",
-    "raised": "#2a2620",
-    "accent_dark": "#b37a32",
-    "accent_deep": "#4a3418",
-    "red": "#d0654a",
-    "green": "#9bb57a",
-    "yellow": "#e3c06b",
-    "blue": "#7f9fb8",
-    "magenta": "#b98a9e",
-    "cyan": "#86b0a5",
+    # design tokens (docs/design.md)
+    "bg": "#151515",          # desktop / terminal background
+    "bar": "#0e0e0e",         # bottom bar, tooltips
+    "window": "#1b1b1b",      # windows, dialogs
+    "raised": "#262626",      # buttons, pills
+    "line": "#2b2b2a",
+    "text": "#eeeeec",
+    "dim": "#7d7b76",
+    "light": "#e6e6e2",       # light cards
+    "light_text": "#111111",
+    "black": "#000000",       # black cards
+    "accent": "#d71921",      # red
+    "yellow": "#ffc300",
+    # supporting shades
+    "surface": "#1b1b1b",
+    "rail": "#0e0e0e",
+    "view": "#171717",
+    "line2": "#333331",
+    "muted": "#55534f",
+    "accent_dark": "#a8121a",
+    "accent_deep": "#4a0a0d",
+    "red": "#ff5a5f",
+    "green": "#8bd17c",
+    "blue": "#6b9bff",
+    "magenta": "#c78bd6",
+    "cyan": "#6fd0c8",
 }
 
-SANS = "IBM Plex Sans"
-MONO = "IBM Plex Mono"
-RADIUS = 6
+SANS = "Space Grotesk"
+MONO = "Space Mono"
+DOT = "Doto"
+RADIUS = 12
+CARD_RADIUS = 28
 
 
 def hex2rgb(h):
