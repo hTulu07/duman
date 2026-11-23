@@ -20,8 +20,8 @@ set_grub() {
     || { echo "Assets missing: run  python3 system/build.py  as your user first."; exit 1; }
 
 # fonts for the greeter and Plymouth
-install -d /usr/local/share/fonts/IBMPlex
-install -m644 "$USER_HOME"/.local/share/fonts/IBMPlex/IBMPlex{Sans,Mono}-{Regular,Medium}.otf /usr/local/share/fonts/IBMPlex/
+install -d /usr/local/share/fonts/Duman
+install -m644 "$USER_HOME"/.local/share/fonts/Duman/*.ttf /usr/local/share/fonts/Duman/
 fc-cache -f /usr/local/share/fonts >/dev/null
 
 if want plymouth; then

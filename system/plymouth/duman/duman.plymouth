@@ -1,6 +1,6 @@
 [Plymouth Theme]
 Name=Duman
-Description=Graphite screen, red mark and a thin red progress line (matches the KDE splash)
+Description=Near-black screen, dot-matrix DUMAN and a thin red progress line (matches the KDE splash)
 ModuleName=two-step
 
 [two-step]

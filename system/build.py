@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, "theme"))
 from palette import P, hex2rgb
 
 MAC = os.path.expanduser("~/Projects/mac-deneme")
-FONTS = os.path.expanduser("~/.local/share/fonts/IBMPlex")
+FONTS = os.path.expanduser("~/.local/share/fonts/Duman")
 WALL = os.path.expanduser("~/Pictures/Wallpapers/duman.png")
 BLUR = os.path.expanduser("~/Pictures/Wallpapers/duman-blur.jpg")
 
@@ -55,10 +55,10 @@ def grub():
         shutil.copy(os.path.join(MAC, "system", "grub", "fedora-mac", "icons", f), os.path.join(out, "icons", f))
     for px in (16, 22):
         subprocess.run(["grub2-mkfont", "-s", str(px), "-o", os.path.join(out, f"duman-{px}.pf2"),
-                        os.path.join(FONTS, "IBMPlexMono-Regular.otf")], check=True, stderr=subprocess.DEVNULL)
+                        os.path.join(FONTS, "SpaceMono-Regular.ttf")], check=True, stderr=subprocess.DEVNULL)
     theme = open(os.path.join(MAC, "system", "grub", "fedora-mac", "theme.txt")).read()
     theme = theme.replace("# Fedora Mac GRUB theme: black screen, white Fedora logo, Fedora-blue rounded selection",
-                          "# Duman GRUB theme: near-black wallpaper, red mark, warm rounded selection")
+                          "# Duman GRUB theme: near-black PCB wallpaper, red selected entry, rounded selection")
     theme = theme.replace('desktop-color: "#000000"', f'desktop-color: "{P["bg"]}"')
     theme = theme.replace("Gece Regular 16", "Space Mono Regular 16").replace("Gece Regular 22", "Space Mono Regular 22")
     theme = theme.replace('item_color = "#8e8e93"', f'item_color = "{P["dim"]}"')
@@ -73,20 +73,20 @@ def plymouth():
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(os.path.join(MAC, "plymouth", "fedora-mac"), out)
     os.remove(os.path.join(out, "fedora-mac.plymouth"))
-    # watermark: red square + "duman" in Plex Mono, like the KDE splash
-    font = ImageFont.truetype(os.path.join(FONTS, "IBMPlexMono-Medium.otf"), 60)
+    # watermark: dot-matrix "DUMAN" (Doto Black) like the KDE splash
+    font = ImageFont.truetype(os.path.join(FONTS, "Doto.ttf"), 64)
+    try:
+        font.set_variation_by_name("Black")
+    except Exception:
+        pass
     w = Image.new("RGBA", (420, 100), (0, 0, 0, 0))
     d = ImageDraw.Draw(w)
-    sq = rounded((44, 44), 12, rgba("accent"))
-    tw = d.textlength("duman", font=font)
-    x0 = int((420 - (44 + 28 + tw)) / 2)
-    w.paste(sq, (x0, 28), sq)
-    d.text((x0 + 72, 50), "duman", font=font, fill=rgba("text"), anchor="lm")
+    d.text((210, 50), "DUMAN", font=font, fill=rgba("text"), anchor="mm")
     w.save(os.path.join(out, "watermark.png"))
     conf = open(os.path.join(MAC, "plymouth", "fedora-mac", "fedora-mac.plymouth")).read()
     hx = lambda n: "0x" + P[n][1:]
     conf = conf.replace("Name=Fedora Mac", "Name=Duman")
-    conf = re.sub(r"Description=.*", "Description=Graphite screen, red mark and a thin red progress line (matches the KDE splash)", conf)
+    conf = re.sub(r"Description=.*", "Description=Near-black screen, dot-matrix DUMAN and a thin red progress line (matches the KDE splash)", conf)
     conf = conf.replace("Font=Inter 12", "Font=Space Grotesk 12").replace("TitleFont=Inter 24", "TitleFont=Space Grotesk 24")
     conf = conf.replace("/usr/share/plymouth/themes/fedora-mac", "/usr/share/plymouth/themes/duman")
     conf = conf.replace("BackgroundStartColor=0x000000", "BackgroundStartColor=" + hx("bg"))

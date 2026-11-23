@@ -1,4 +1,4 @@
-# Duman GRUB theme: near-black wallpaper, red mark, warm rounded selection
+# Duman GRUB theme: near-black PCB wallpaper, red selected entry, rounded selection
 title-text: ""
 desktop-image: "background.png"
 desktop-color: "#151515"
