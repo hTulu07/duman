@@ -1,43 +1,58 @@
 #!/usr/bin/env bash
-# Duman → back to the look that was there before apply.sh (the "Fedora Mac" desktop).
-# Uses the backup written by apply.sh (path stored in ~/.config/duman-backup-path).
-# Root parts:  pkexec bash ~/Projects/mac-deneme/system/install.sh grub login
-#              pkexec bash ~/Projects/mac-deneme/plymouth/install.sh
+# Duman → back to the Mac desktop (the last desktop used before the Nothing/Duman experiments).
+#   Plasma configs come from the pre-Nothing backup (~/.config-backup-prenothing-*, newest),
+#   shell / terminal / browser files from apply.sh's own backup (path in ~/.config/duman-backup-path).
+#   ./restore.sh --dry-run   only list what would be restored
+# Root parts afterwards:  pkexec bash ~/Projects/mac-deneme/system/install.sh grub login
+#                         pkexec bash ~/Projects/mac-deneme/plymouth/install.sh
 set -uo pipefail
-B="$(cat "$HOME/.config/duman-backup-path" 2>/dev/null)"
-[[ -n "$B" && -d "$B" ]] || { echo "No Duman backup found (~/.config/duman-backup-path)."; exit 1; }
-echo "Restoring from $B"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
+
+MAC="${DUMAN_MAC_BACKUP:-$(ls -d "$HOME"/.config-backup-prenothing-* 2>/dev/null | sort | tail -1)}"
+[[ -n "$MAC" && -d "$MAC/config" ]] || { echo "No Mac backup (~/.config-backup-prenothing-*) found — nothing restored."; exit 1; }
+APPS="$(cat "$HOME/.config/duman-backup-path" 2>/dev/null || true)"
+[[ -n "$APPS" && -d "$APPS" ]] || APPS=""
+
+echo "Mac Plasma settings: $MAC"
+echo "Shell/terminal/browser: ${APPS:-(no Duman apply backup, skipped)}"
+( cd "$MAC/config" && find . -mindepth 1 -maxdepth 1 -printf '  %P\n' )
+[[ -n "$APPS" ]] && ( cd "$APPS" && find . -mindepth 1 -maxdepth 3 \( -path ./config/plasma-workspace\* -o -name zshrc -o -path ./config/kitty\* -o -name starship.toml -o -path ./config/fastfetch\* -o -path ./zen\* -o -name firefox-chrome \) -printf '  %P\n' )
+[[ $DRY -eq 1 ]] && exit 0
 
 systemctl --user stop plasma-plasmashell.service
 
-# config files (same list apply.sh backs up)
-rm -f "$HOME/.config/plasma-workspace/env/duman-lockscreen.sh"
-( cd "$B/config" && find . -mindepth 1 -maxdepth 2 \( -type f -o -type l \) -print ) | while read -r rel; do
-    rel="${rel#./}"
-    mkdir -p "$HOME/.config/$(dirname "$rel")"
+# 1. Plasma configs (whole files / dirs)
+( cd "$MAC/config" && find . -mindepth 1 -maxdepth 1 -printf '%P\n' ) | while read -r rel; do
     rm -rf "$HOME/.config/$rel"
-    cp -a "$B/config/$rel" "$HOME/.config/$rel"
+    cp -a "$MAC/config/$rel" "$HOME/.config/$rel"
 done
-for d in gtk-3.0 gtk-4.0 plasma-workspace/env; do
-    [[ -d "$B/config/$d" ]] && { rm -rf "$HOME/.config/$d"; cp -a "$B/config/$d" "$HOME/.config/$d"; }
-done
-cp -a "$B/zshrc" "$HOME/.zshrc"
 
-# Zen and Firefox chrome
-for prof in "$B"/zen/*/; do
-    n="$(basename "$prof")"; dst="$HOME/.var/app/app.zen_browser.zen/.zen/$n"
-    [[ -d "$dst" ]] || continue
-    [[ -f "$prof/user.js" ]] && cp -a "$prof/user.js" "$dst/user.js"
-    [[ -d "$prof/chrome" ]] && { rm -rf "$dst/chrome"; cp -a "$prof/chrome" "$dst/chrome"; }
-done
-FF="$HOME/.config/mozilla/firefox/84v5b63s.default-release/chrome"
-[[ -d "$B/firefox-chrome" ]] && { rm -rf "$FF"; cp -a "$B/firefox-chrome" "$FF"; }
+# 2. shell, terminal, browser, login env scripts from the Duman apply backup
+rm -f "$HOME/.config/plasma-workspace/env/duman-lockscreen.sh"
+if [[ -n "$APPS" ]]; then
+    [[ -d "$APPS/config/plasma-workspace/env" ]] && cp -a "$APPS/config/plasma-workspace/env/." "$HOME/.config/plasma-workspace/env/"
+    for f in kitty/kitty.conf kitty/mac-theme.conf starship.toml fastfetch/config.jsonc; do
+        [[ -e "$APPS/config/$f" || -L "$APPS/config/$f" ]] && { rm -f "$HOME/.config/$f"; cp -a "$APPS/config/$f" "$HOME/.config/$f"; }
+    done
+    rm -f "$HOME/.config/kitty/duman.conf"
+    [[ -f "$APPS/zshrc" ]] && cp -a "$APPS/zshrc" "$HOME/.zshrc"
+    for prof in "$APPS"/zen/*/; do
+        [[ -d "$prof" ]] || continue
+        n="$(basename "$prof")"; dst="$HOME/.var/app/app.zen_browser.zen/.zen/$n"
+        [[ -d "$dst" ]] || continue
+        [[ -f "$prof/user.js" ]] && cp -a "$prof/user.js" "$dst/user.js"
+        [[ -d "$prof/chrome" ]] && { rm -rf "$dst/chrome"; cp -a "$prof/chrome" "$dst/chrome"; }
+    done
+    FF="$HOME/.config/mozilla/firefox/84v5b63s.default-release/chrome"
+    [[ -d "$APPS/firefox-chrome" ]] && { rm -rf "$FF"; cp -a "$APPS/firefox-chrome" "$FF"; }
+fi
 
-# Duman lock screen copy of the Plasma shell: rebuild the Mac one if its env script came back, else remove
+# 3. lock screen: Mac shell copy if its env script is back, else none
 if [[ -f "$HOME/.config/plasma-workspace/env/fedora-mac-lockscreen.sh" ]]; then
-    python3 ~/Projects/mac-deneme/lockscreen/build-shell.py >/dev/null 2>&1 || true
+    python3 "$HOME/Projects/mac-deneme/lockscreen/build-shell.py" >/dev/null 2>&1 || true
 else
-    python3 "$(dirname "$0")/lockscreen/build-shell.py" --remove >/dev/null 2>&1 || true
+    python3 "$HERE/lockscreen/build-shell.py" --remove >/dev/null 2>&1 || true
 fi
 
 gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:' 2>/dev/null || true
@@ -54,6 +69,6 @@ plasma-apply-desktoptheme WhiteSur-dark >/dev/null 2>&1 || true
 plasma-apply-cursortheme WhiteSur-cursors >/dev/null 2>&1 || true
 plasma-apply-wallpaperimage "$HOME/Pictures/Wallpapers/fedora-mac.png" >/dev/null 2>&1 || true
 pgrep -x kitty >/dev/null && kill -SIGUSR1 $(pgrep -x kitty) 2>/dev/null || true
-source "$(dirname "$0")/lib/backup-path.sh"; forget_backup
-echo "Previous desktop restored. Log out and back in once to finish."
+source "$HERE/lib/backup-path.sh"; forget_backup
+echo "Mac desktop restored. Log out and back in once to finish."
 echo "Boot screens:  pkexec bash ~/Projects/mac-deneme/system/install.sh grub login ; pkexec bash ~/Projects/mac-deneme/plymouth/install.sh"
