@@ -15,7 +15,7 @@ def recolor(text):
     return text
 
 def main():
-    star = recolor(open(os.path.join(GECE, "starship.toml")).read()).replace("# Gece — two-line prompt, ice blue on night navy", "# Duman — two-line prompt, amber on graphite")
+    star = recolor(open(os.path.join(GECE, "starship.toml")).read()).replace("# Gece — two-line prompt, ice blue on night navy", "# Duman — two-line prompt, red on near-black")
     open(os.path.join(HERE, "starship.toml"), "w").write(star)
     open(os.path.join(HERE, "fastfetch.jsonc"), "w").write(recolor(open(os.path.join(GECE, "fastfetch", "config.jsonc")).read()))
     z = open(os.path.join(GECE, "zsh", "gece.zsh")).read()
@@ -29,7 +29,7 @@ def main():
         "# Duman: Gece kitty config from the dotfiles repo, then Duman colours on top (installed by apply.sh)\n"
         "include ~/Projects/gece-dotfiles/config/kitty/kitty.conf\ninclude duman.conf\n")
     open(os.path.join(HERE, "kitty-extra.conf"), "w").write(
-        f"\n# Duman layout\nfont_family IBM Plex Mono\nwindow_padding_width 10 14\nbackground_opacity 0.96\n"
+        f"\n# Duman layout\nfont_family Space Mono\nwindow_padding_width 10 14\nbackground_opacity 0.96\n"
         f"tab_bar_edge bottom\ntab_bar_style separator\ntab_separator \" \"\ntab_title_template \" {{index}} {{title}} \"\n")
     print("terminal files written")
 

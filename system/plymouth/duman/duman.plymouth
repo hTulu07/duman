@@ -1,11 +1,11 @@
 [Plymouth Theme]
 Name=Duman
-Description=Graphite screen, amber mark and a thin amber progress line (matches the KDE splash)
+Description=Graphite screen, red mark and a thin red progress line (matches the KDE splash)
 ModuleName=two-step
 
 [two-step]
-Font=IBM Plex Sans 12
-TitleFont=IBM Plex Sans 24
+Font=Space Grotesk 12
+TitleFont=Space Grotesk 24
 ImageDir=/usr/share/plymouth/themes/duman
 DialogHorizontalAlignment=.5
 DialogVerticalAlignment=.70
@@ -17,10 +17,10 @@ WatermarkHorizontalAlignment=.5
 WatermarkVerticalAlignment=.467
 Transition=none
 TransitionDuration=0.0
-BackgroundStartColor=0x1c1a17
-BackgroundEndColor=0x1c1a17
-ProgressBarBackgroundColor=0x33302a
-ProgressBarForegroundColor=0xe0a04a
+BackgroundStartColor=0x151515
+BackgroundEndColor=0x151515
+ProgressBarBackgroundColor=0x333331
+ProgressBarForegroundColor=0xd71921
 ProgressBarWidth=200
 ProgressBarHeight=2
 ProgressBarHorizontalAlignment=.5

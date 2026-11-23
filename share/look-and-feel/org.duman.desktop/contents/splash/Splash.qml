@@ -1,9 +1,9 @@
-// Duman splash: graphite screen, small amber square, "duman" in mono and a thin amber progress line.
+// Duman splash: near-black screen, dot-matrix "DUMAN" and a row of dots that light up red per stage.
 import QtQuick
 
 Rectangle {
     id: root
-    color: "#1c1a17"
+    color: "#151515"
     property int stage
 
     onStageChanged: if (stage == 1) fadeIn.running = true
@@ -13,40 +13,31 @@ Rectangle {
         anchors.fill: parent
         opacity: 0
 
-        Row {
+        Text {
             id: mark
             anchors.centerIn: parent
-            anchors.verticalCenterOffset: -20
-            spacing: 14
-            Rectangle {
-                anchors.verticalCenter: parent.verticalCenter
-                width: 22; height: 22; radius: 6
-                color: "#e0a04a"
-            }
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: "duman"
-                color: "#e8e2d6"
-                font.family: "IBM Plex Mono"
-                font.pixelSize: 30
-                font.weight: Font.Medium
-                font.letterSpacing: 1
-            }
+            anchors.verticalCenterOffset: -24
+            text: "DUMAN"
+            color: "#eeeeec"
+            font.family: "Doto"
+            font.weight: Font.Black
+            font.pixelSize: 64
+            font.letterSpacing: 6
         }
 
-        Rectangle {
+        // ksplash reports stages 1..6
+        Row {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: mark.bottom
-            anchors.topMargin: 48
-            width: 200
-            height: 2
-            color: "#33302a"
-            Rectangle {
-                height: parent.height
-                color: "#e0a04a"
-                // ksplash reports stages 1..6
-                width: parent.width * Math.min(1, Math.max(0.04, root.stage / 6))
-                Behavior on width { NumberAnimation { duration: 900; easing.type: Easing.OutCubic } }
+            anchors.topMargin: 36
+            spacing: 10
+            Repeater {
+                model: 6
+                Rectangle {
+                    width: 10; height: 10; radius: 5
+                    color: index < root.stage ? "#d71921" : "#333331"
+                    Behavior on color { ColorAnimation { duration: 300 } }
+                }
             }
         }
     }

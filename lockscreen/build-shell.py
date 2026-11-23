@@ -7,36 +7,37 @@ import os, shutil, sys, tempfile
 SYS = "/usr/share/plasma/shells/org.kde.plasma.desktop"
 DEST = os.path.expanduser("~/.local/share/plasma/shells/org.kde.plasma.desktop")
 
-CLOCK = '''        // Duman lock clock: date (dim) over a big mono time, small amber square mark — no logo
+CLOCK = '''        // Duman lock clock: big dot-matrix time (red colon), English date in Space Mono — no logo
         ColumnLayout {
             id: clock
             property Item shadow: clockShadow
             property date now: new Date()
             anchors.horizontalCenter: parent.horizontalCenter
             y: parent.height * 0.10
-            spacing: 0
+            spacing: Kirigami.Units.largeSpacing
             Timer { interval: 1000; running: true; repeat: true; onTriggered: clock.now = new Date() }
-            Rectangle {
+            Row {
                 Layout.alignment: Qt.AlignHCenter
-                Layout.bottomMargin: Kirigami.Units.largeSpacing * 2
-                width: 14; height: 14; radius: 4
-                color: "#e0a04a"
+                PlasmaComponents3.Label {
+                    text: Qt.formatTime(clock.now, "HH")
+                    color: "#eeeeec"; font.family: "Doto"; font.weight: Font.Black; font.pixelSize: 150
+                }
+                PlasmaComponents3.Label {
+                    text: ":"
+                    color: "#d71921"; font.family: "Doto"; font.weight: Font.Black; font.pixelSize: 150
+                }
+                PlasmaComponents3.Label {
+                    text: Qt.formatTime(clock.now, "mm")
+                    color: "#eeeeec"; font.family: "Doto"; font.weight: Font.Black; font.pixelSize: 150
+                }
             }
             PlasmaComponents3.Label {
-                text: Qt.formatDate(clock.now, "dddd, d MMMM")
-                color: "#9a9282"
-                font.family: "IBM Plex Sans"
-                font.pointSize: 18
+                text: clock.now.toLocaleDateString(Qt.locale("en_US"), "dddd · d MMMM").toUpperCase()
+                color: "#7d7b76"
+                font.family: "Space Mono"
+                font.pixelSize: 16
+                font.letterSpacing: 4
                 Layout.alignment: Qt.AlignHCenter
-            }
-            PlasmaComponents3.Label {
-                text: Qt.formatTime(clock.now, "HH:mm")
-                color: "#e8e2d6"
-                font.family: "IBM Plex Mono"
-                font.pointSize: 96
-                font.weight: Font.Medium
-                Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: -Kirigami.Units.largeSpacing
             }
         }
 

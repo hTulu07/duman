@@ -1,8 +1,8 @@
-# Duman GRUB theme: graphite wallpaper, amber mark, warm rounded selection
+# Duman GRUB theme: near-black wallpaper, red mark, warm rounded selection
 title-text: ""
 desktop-image: "background.png"
-desktop-color: "#1c1a17"
-terminal-font: "IBM Plex Mono Regular 16"
+desktop-color: "#151515"
+terminal-font: "Space Mono Regular 16"
 terminal-box: "terminal_box_*.png"
 terminal-left: "0"
 terminal-top: "0"
@@ -21,9 +21,9 @@ terminal-border: "0"
     top = 36%
     width = 640
     height = 40%
-    item_font = "IBM Plex Mono Regular 22"
-    item_color = "#9a9282"
-    selected_item_color = "#e0a04a"
+    item_font = "Space Mono Regular 22"
+    item_color = "#7d7b76"
+    selected_item_color = "#d71921"
     # selection frame is 6px per side: height + spacing must leave room for it
     item_height = 48
     item_padding = 10
@@ -41,8 +41,8 @@ terminal-border: "0"
     top = 84%
     width = 100%
     align = "center"
-    font = "IBM Plex Mono Regular 16"
-    color = "#9a9282"
+    font = "Space Mono Regular 16"
+    color = "#7d7b76"
     text = "Starting in %d s"
 }
 
@@ -51,7 +51,7 @@ terminal-border: "0"
     top = 84%+30
     width = 100%
     align = "center"
-    font = "IBM Plex Mono Regular 16"
-    color = "#5a5246"
+    font = "Space Mono Regular 16"
+    color = "#55534f"
     text = "↑ ↓ choose  ·  Enter boot  ·  e edit  ·  c console"
 }

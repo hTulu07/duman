@@ -1,25 +1,25 @@
-# Duman — two-line prompt, amber on graphite
+# Duman — two-line prompt, red on near-black
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
 format = """
-[╭─](#33302a)$os$directory$git_branch$git_status$c$dotnet$python$nodejs$java$rust$cmd_duration$fill$time
-[╰─](#33302a)$character"""
+[╭─](#333331)$os$directory$git_branch$git_status$c$dotnet$python$nodejs$java$rust$cmd_duration$fill$time
+[╰─](#333331)$character"""
 
 [os]
 disabled = false
-style = "#e0a04a"
+style = "#d71921"
 format = "[$symbol]($style) "
 [os.symbols]
 Fedora = " "
 Linux = " "
 
 [directory]
-style = "bold #e0a04a"
+style = "bold #d71921"
 truncation_length = 3
 truncation_symbol = "…/"
 read_only = " 󰌾"
-read_only_style = "#d0654a"
+read_only_style = "#ff5a5f"
 
 [git_branch]
 symbol = " "
@@ -32,7 +32,7 @@ format = "([\\[$all_status$ahead_behind\\]]($style) )"
 
 [c]
 symbol = " "
-style = "#9a9282"
+style = "#7d7b76"
 format = "[via](#7a7060) [$symbol($version)]($style) "
 
 [dotnet]
@@ -54,12 +54,12 @@ format = "[via](#7a7060) [$symbol($version )]($style)"
 
 [java]
 symbol = " "
-style = "#d0654a"
+style = "#ff5a5f"
 format = "[via](#7a7060) [$symbol($version )]($style)"
 
 [rust]
 symbol = " "
-style = "#b37a32"
+style = "#a8121a"
 format = "[via](#7a7060) [$symbol($version )]($style)"
 
 [cmd_duration]
@@ -77,6 +77,6 @@ style = "#7a7060"
 format = "[ $time]($style)"
 
 [character]
-success_symbol = "[❯](bold #e0a04a)"
-error_symbol = "[❯](bold #d0654a)"
+success_symbol = "[❯](bold #d71921)"
+error_symbol = "[❯](bold #ff5a5f)"
 vimcmd_symbol = "[❮](bold #9bb57a)"

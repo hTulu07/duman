@@ -4,12 +4,12 @@
   "logo": {
     "type": "small",
     "source": "fedora",
-    "color": { "1": "#e0a04a", "2": "#e8e2d6" },
+    "color": { "1": "#d71921", "2": "#eeeeec" },
     "padding": { "top": 2, "left": 2, "right": 4 }
   },
   "display": {
     "separator": "  ",
-    "color": { "keys": "#e0a04a", "title": "#eec17a", "output": "#e8e2d6" },
+    "color": { "keys": "#d71921", "title": "#eec17a", "output": "#eeeeec" },
     "key": { "width": 0 }
   },
   "modules": [

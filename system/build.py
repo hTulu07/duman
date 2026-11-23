@@ -58,9 +58,9 @@ def grub():
                         os.path.join(FONTS, "IBMPlexMono-Regular.otf")], check=True, stderr=subprocess.DEVNULL)
     theme = open(os.path.join(MAC, "system", "grub", "fedora-mac", "theme.txt")).read()
     theme = theme.replace("# Fedora Mac GRUB theme: black screen, white Fedora logo, Fedora-blue rounded selection",
-                          "# Duman GRUB theme: graphite wallpaper, amber mark, warm rounded selection")
+                          "# Duman GRUB theme: near-black wallpaper, red mark, warm rounded selection")
     theme = theme.replace('desktop-color: "#000000"', f'desktop-color: "{P["bg"]}"')
-    theme = theme.replace("Gece Regular 16", "IBM Plex Mono Regular 16").replace("Gece Regular 22", "IBM Plex Mono Regular 22")
+    theme = theme.replace("Gece Regular 16", "Space Mono Regular 16").replace("Gece Regular 22", "Space Mono Regular 22")
     theme = theme.replace('item_color = "#8e8e93"', f'item_color = "{P["dim"]}"')
     theme = theme.replace('selected_item_color = "#ffffff"', f'selected_item_color = "{P["accent"]}"')
     theme = theme.replace('color = "#8e8e93"', f'color = "{P["dim"]}"').replace('color = "#48484a"', f'color = "{P["muted"]}"')
@@ -73,7 +73,7 @@ def plymouth():
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(os.path.join(MAC, "plymouth", "fedora-mac"), out)
     os.remove(os.path.join(out, "fedora-mac.plymouth"))
-    # watermark: amber square + "duman" in Plex Mono, like the KDE splash
+    # watermark: red square + "duman" in Plex Mono, like the KDE splash
     font = ImageFont.truetype(os.path.join(FONTS, "IBMPlexMono-Medium.otf"), 60)
     w = Image.new("RGBA", (420, 100), (0, 0, 0, 0))
     d = ImageDraw.Draw(w)
@@ -86,8 +86,8 @@ def plymouth():
     conf = open(os.path.join(MAC, "plymouth", "fedora-mac", "fedora-mac.plymouth")).read()
     hx = lambda n: "0x" + P[n][1:]
     conf = conf.replace("Name=Fedora Mac", "Name=Duman")
-    conf = re.sub(r"Description=.*", "Description=Graphite screen, amber mark and a thin amber progress line (matches the KDE splash)", conf)
-    conf = conf.replace("Font=Inter 12", "Font=IBM Plex Sans 12").replace("TitleFont=Inter 24", "TitleFont=IBM Plex Sans 24")
+    conf = re.sub(r"Description=.*", "Description=Graphite screen, red mark and a thin red progress line (matches the KDE splash)", conf)
+    conf = conf.replace("Font=Inter 12", "Font=Space Grotesk 12").replace("TitleFont=Inter 24", "TitleFont=Space Grotesk 24")
     conf = conf.replace("/usr/share/plymouth/themes/fedora-mac", "/usr/share/plymouth/themes/duman")
     conf = conf.replace("BackgroundStartColor=0x000000", "BackgroundStartColor=" + hx("bg"))
     conf = conf.replace("BackgroundEndColor=0x000000", "BackgroundEndColor=" + hx("bg"))
@@ -104,7 +104,7 @@ def plasmalogin():
     os.makedirs(out)
     shutil.copy(BLUR, os.path.join(out, "login.jpg"))
     kg = open(os.path.join(ROOT, "build", "Duman.colors")).read()
-    kg += ("\n[General]\nfont=IBM Plex Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\n")
+    kg += ("\n[General]\nfont=Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\n")
     open(os.path.join(out, "kdeglobals"), "w").write(kg)
     open(os.path.join(out, "plasmarc"), "w").write("[Theme]\nname=Duman\n")
     open(os.path.join(out, "kcminputrc"), "w").write("[Mouse]\ncursorTheme=breeze_cursors\n")
