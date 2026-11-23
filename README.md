@@ -8,7 +8,7 @@ black square cards, red `#d71921` with yellow `#ffc300`, dot-matrix numbers (Dot
   notifications, lock/power) and a dot-matrix clock.
 - **Desktop**: big dot clock, and Battery · Weather · System · Now Playing cards. Now Playing has a red Glyph strip
   that pulses while music plays; the pill's dot blinks when a notification arrives.
-- Window decoration (square frame, red close dot), Plasma theme, colour scheme, icons (white line glyphs on round plates for the bar apps, greyscale Papirus for the rest, grey folders),
+- Window decoration (square frame, red close dot), Plasma theme, colour scheme, icons (every app is a white line glyph on a dark round plate — Tabler outline icons, MIT, plus a few hand-drawn; grey Papirus folders),
   wallpaper, kitty / zsh / starship / fastfetch, Zen browser.
 - Lock screen, splash, boot splash (Plymouth), boot menu (GRUB) and login screen.
 

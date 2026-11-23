@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Builds the Duman icon theme: Papirus-Dark with grey folders, white line glyphs on dark round plates for the
-apps in the bar, and greyscale copies of every other installed app's icon (option C).
+apps in the bar and every other installed app (Tabler outline icons, MIT, in icons/vendor/tabler).
 
 Only folder-* / user-* names whose Papirus icon resolves to a "-blue" folder are shipped, recolored with the
 Duman accent. Everything else comes from Papirus-Dark through Inherits, so no other icon names can be hijacked."""
-import configparser, glob, os, re, shutil, subprocess, sys, tempfile
+import configparser, glob, os, re, shutil, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "theme"))
 from palette import P
@@ -19,23 +19,50 @@ NAME_OK = re.compile(r"^(folder|user)-.*\.svg$|^folder\.svg$")
 PLATE = "#1d1d1d"
 INK = P["text"]
 # 24x24 line glyphs (stroke only) for the bar apps, keyed by icon name
+# hand-drawn 24x24 line glyphs for apps Tabler has no icon for
 GLYPHS = {
-    "org.kde.dolphin": '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-    "kitty": '<path d="M5 16.5l5-4.5-5-4.5M12 17h7"/>',
-    "vscode": '<path d="M8.5 7l-5 5 5 5M15.5 7l5 5-5 5"/>',
     "claude-desktop": '<path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/>',
     "graphite-gemini": '<path d="M12 3c.6 4.6 4.4 8.4 9 9-4.6.6-8.4 4.4-9 9-.6-4.6-4.4-8.4-9-9 4.6-.6 8.4-4.4 9-9z"/>',
     "md.obsidian.Obsidian": '<path d="M9.5 3l6.5 3 3 8-5.5 7-6-3.5L6 10z"/><path d="M9.5 3L11 12l2.5 9"/>',
     "io.github.htulu07.Penguchat": '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 20 12z"/><path d="M9 11h.01M15 11h.01"/>',
-    "org.telegram.desktop": '<path d="M21 4L3 11.5l6 2 2 6.5 3.5-4.5 5 3.5z"/><path d="M9 13.5l8-6"/>',
-    "com.spotify.Client": '<circle cx="12" cy="12" r="9"/><path d="M7 9.8c3.4-1 7-.8 10 .9M7.8 13c2.8-.8 5.6-.6 8 .7M8.6 16c2-.5 4-.4 5.9.5"/>',
-    "steam": '<circle cx="15.5" cy="8.5" r="3.5"/><circle cx="8" cy="16" r="2.5"/><path d="M10.2 14.7l3.1-3.4"/>',
     "app.zen_browser.zen": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/>',
+}
+# every other app: a Tabler outline icon (MIT, icons/vendor/tabler); unknown apps get FALLBACK
+TABLER = os.path.join(HERE, "vendor", "tabler")
+FALLBACK = "app-window"
+APP_ICONS = {
+    "org.kde.dolphin": "folder", "kitty": "terminal-2", "vscode": "brand-vscode", "org.telegram.desktop": "brand-telegram",
+    "com.spotify.Client": "brand-spotify", "steam": "brand-steam",
+    "accessories-calculator": "calculator", "accessories-character-map": "alphabet-latin", "akregator": "rss",
+    "antigravity": "rocket", "ark": "archive", "btop": "activity", "chatgpt": "brand-openai",
+    "com.brave.Browser": "world-www", "com.github.unrud.VideoDownloader": "download",
+    "com.heroicgameslauncher.hgl": "device-gamepad-2", "com.stremio.Stremio": "movie", "debug-run": "bug",
+    "dragonplayer": "player-play", "elisa": "music", "filelight": "chart-pie", "firefox": "brand-firefox",
+    "firewall-config": "shield-lock", "gimp": "brush", "gwenview": "photo", "help-browser": "help-circle",
+    "hwinfo": "cpu", "im-chooser": "keyboard", "io.github.htulu07.Pengufy": "headphones",
+    "io.github.htulu07.Pengulink": "link", "io.github.htulu07.Pengunot": "notebook",
+    "io.github.htulu07.Pengutune": "vinyl", "kaddressbook": "address-book", "kamoso": "camera-selfie",
+    "kdeconnect": "device-mobile", "kfind": "file-search", "kleopatra": "key", "kmahjongg": "puzzle",
+    "kmail": "mail", "kmenuedit": "menu-2", "kmines": "bomb", "kmouth": "speakerphone", "kolourpaint": "palette",
+    "kontact": "inbox", "kontact-import-wizard": "package-import", "korganizer": "calendar-event", "kpat": "cards",
+    "krdc": "screen-share", "krfb": "screen-share", "ktnef": "mail-opened", "kwalletmanager": "wallet",
+    "kwrite": "pencil", "libreoffice-calc": "table", "libreoffice-draw": "vector",
+    "libreoffice-impress": "presentation", "libreoffice-math": "math-function", "libreoffice-writer": "file-text",
+    "nuvio": "device-tv", "nvidia-settings": "adjustments", "okular": "book-2",
+    "org.fedoraproject.MediaWriter": "usb", "org.freedesktop.GnomeAbrt": "alert-triangle",
+    "org.kde.kjournaldbrowser": "list-details", "org.kde.kwatchgnupg": "eye", "org.kde.kweather": "cloud",
+    "org.kde.neochat": "message-2", "org.kde.qrca": "qrcode", "partitionmanager": "database", "pengucast": "cast",
+    "plasmadiscover": "building-store", "preferences-desktop-emoticons": "mood-happy",
+    "preferences-system": "settings", "setroubleshoot_icon": "shield-check", "sieveeditor": "filter",
+    "skanpage": "scan", "spectacle": "camera", "start-here-kde-plasma": "apps",
+    "steam_icon_1030300": "sword", "steam_icon_367520": "sword", "steam_icon_2379780": "cards",
+    "supertuxkart": "steering-wheel", "syncthing": "arrows-exchange-2", "tools-report-bug": "bug",
+    "utilities-system-monitor": "heart-rate-monitor", "utilities-terminal": "terminal",
+    "zero-trust-orange": "cloud-lock",
 }
 DESKTOP_DIRS = ["/usr/share/applications", os.path.expanduser("~/.local/share/applications"),
                 "/var/lib/flatpak/exports/share/applications",
                 os.path.expanduser("~/.local/share/flatpak/exports/share/applications")]
-GREYED = []
 
 
 def glyph_svg(inner):
@@ -45,17 +72,17 @@ def glyph_svg(inner):
             f'stroke-linecap="round" stroke-linejoin="round">{inner}</g></svg>')
 
 
-def grey_hex(m):
-    h = m.group(1)
-    if len(h) == 3:
-        h = "".join(c * 2 for c in h)
-    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
-    y = round(0.299 * r + 0.587 * g + 0.114 * b)
-    return "#%02x%02x%02x" % (y, y, y)
+def tabler_for(name):
+    return APP_ICONS.get(name, FALLBACK)
 
 
-def grey_svg(text):
-    return re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", grey_hex, text)
+def tabler_inner(icon):
+    """Inner elements of a Tabler outline SVG; filled bits (fill="currentColor") get the glyph colour."""
+    with open(os.path.join(TABLER, icon + ".svg")) as f:
+        svg = f.read()
+    inner = svg[svg.index(">", svg.index("<svg")) + 1:svg.rindex("</svg>")]
+    inner = re.sub(r'<path stroke="none" d="M0 0h24v24H0z" fill="none"\s*/>', "", inner)
+    return inner.replace('fill="currentColor"', f'fill="{INK}"').strip()
 
 
 def desktop_icon_names():
@@ -74,46 +101,16 @@ def desktop_icon_names():
     return names
 
 
-def resolve(names):
-    """Resolve icon names the way KDE would with Papirus-Dark as the theme."""
-    tmp = tempfile.mkdtemp()
-    with open(os.path.join(tmp, "kdeglobals"), "w") as f:
-        f.write("[Icons]\nTheme=Papirus-Dark\n")
-    out = {}
-    for n in sorted(names):
-        r = subprocess.run(["kiconfinder6", n], capture_output=True, text=True, env=dict(os.environ, XDG_CONFIG_HOME=tmp))
-        path = r.stdout.strip()
-        if path and os.path.exists(path):
-            out[n] = os.path.realpath(path)
-    shutil.rmtree(tmp)
-    return out
-
-
-def grey_names():
-    return list(GREYED)
-
-
 def build_apps():
+    """One plate+glyph SVG per installed app icon name (and per bar glyph), all in scalable/apps."""
     apps = os.path.join(OUT, "scalable", "apps")
     os.makedirs(apps, exist_ok=True)
-    for name, inner in GLYPHS.items():
+    names = desktop_icon_names() | set(GLYPHS) | set(APP_ICONS)
+    for name in names:
+        inner = GLYPHS[name] if name in GLYPHS else tabler_inner(tabler_for(name))
         with open(os.path.join(apps, name + ".svg"), "w") as f:
             f.write(glyph_svg(inner))
-    GREYED.clear()
-    for name, path in resolve(desktop_icon_names() - set(GLYPHS)).items():
-        if path.endswith(".svg"):
-            with open(path, errors="ignore") as f:
-                svg = grey_svg(f.read())
-            with open(os.path.join(apps, name + ".svg"), "w") as f:
-                f.write(svg)
-        elif path.endswith(".png"):
-            from PIL import Image
-            im = Image.open(path).convert("LA").convert("RGBA")
-            im.save(os.path.join(apps, name + ".png"))
-        else:
-            continue
-        GREYED.append(name)
-    return sorted(list(GLYPHS) + GREYED)
+    return sorted(names)
 
 
 def shadow_inherited(shipped):
@@ -191,7 +188,7 @@ def main():
     names = ",".join(f"{d}/places,{d}@2x/places" for d in dirs) + ",symbolic,scalable/apps"
     names += "".join("," + d for d in sorted(inherited))
     with open(os.path.join(OUT, "index.theme"), "w") as f:
-        f.write("[Icon Theme]\nName=Duman\nComment=Papirus-Dark with grey folders, line glyphs for bar apps, greyscale apps\n"
+        f.write("[Icon Theme]\nName=Duman\nComment=Papirus-Dark with grey folders and line-glyph app icons on round plates\n"
                 "Inherits=Papirus-Dark,breeze-dark,hicolor\nExample=folder\n"
                 f"Directories={names}\n\n" + "\n".join(entries))
     count = sum(len(fs) for _, _, fs in os.walk(OUT))

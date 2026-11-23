@@ -13,7 +13,7 @@ def saturated(svg):
 
 
 class IconsTest(unittest.TestCase):
-    """Option C: bar apps get white line glyphs on a dark round plate, every other app icon is greyscale."""
+    """Every app icon is a white line glyph on a dark round plate (Tabler outline set + a few hand-drawn)."""
     @classmethod
     def setUpClass(cls):
         import build
@@ -31,12 +31,19 @@ class IconsTest(unittest.TestCase):
             self.assertIn('fill="#1d1d1d"', s, name)
             self.assertIn('stroke="#eeeeec"', s, name)
 
-    def test_other_apps_greyscale(self):
-        s = self.read("spectacle.svg")
-        self.assertIsNone(saturated(s))
+    def test_other_apps_are_glyphs_too(self):
+        for name in ("spectacle", "gimp", "okular", "steam_icon_2379780"):
+            s = self.read(name + ".svg")
+            self.assertIn('fill="#1d1d1d"', s, name)
+            self.assertIn('stroke="#eeeeec"', s, name)
+            self.assertIsNone(saturated(s), name)
 
-    def test_glyphs_not_greyed_over(self):
-        self.assertNotIn("kitty", self.b.grey_names())
+    def test_unknown_app_gets_fallback_glyph(self):
+        self.assertEqual(self.b.tabler_for("some.unknown.App"), self.b.FALLBACK)
+
+    def test_every_mapped_tabler_icon_is_vendored(self):
+        for t in set(self.b.APP_ICONS.values()) | {self.b.FALLBACK}:
+            self.assertTrue(os.path.exists(os.path.join(self.b.TABLER, t + ".svg")), t)
 
     def test_index_lists_dirs(self):
         idx = open(os.path.join(self.b.OUT, "index.theme")).read()
