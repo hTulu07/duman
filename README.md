@@ -12,7 +12,22 @@ black square cards, red `#d71921` with yellow `#ffc300`, dot-matrix numbers (Dot
   wallpaper, kitty / zsh / starship / fastfetch, Zen browser.
 - Lock screen, splash, boot splash (Plymouth), boot menu (GRUB) and login screen.
 
+![Duman desktop](docs/screenshots/desktop.png)
+
 Everything is generated from one palette: `theme/palette.py`.
+
+## Requirements
+
+Fedora with KDE Plasma 6 (Wayland), Python 3 with Pillow, `curl`, Papirus-Dark icons in `~/.local/share/icons`.
+Fonts (Doto, Space Grotesk, Space Mono) are downloaded by `fonts/install-fonts.sh`.
+The window frame and the boot assets were first derived from my earlier rices (`gece-dotfiles`, a macOS-style
+setup); the built files are committed, so applying works without them — only rebuilding `theme/decor.py` and
+`system/build.py` needs those folders.
+
+## Weather city
+
+The Weather card reads `city=` from `~/.config/duman.conf` (for example `city=Ankara`). Without it, wttr.in
+guesses the city from your IP.
 
 ## Use
 
@@ -40,4 +55,15 @@ bash tests/test_backup_path.sh && bash tests/test_restore.sh
 | `icons/`, `wallpaper/`, `terminal/`, `zen/`, `fonts/` | the rest of the look |
 | `lockscreen/`, `share/look-and-feel/` | lock screen and splash |
 | `system/` | root parts (Plymouth, GRUB, Plasma Login) |
-| `docs/` | design, plan and the mockups it was chosen from |
+| `docs/` | design notes (Turkish), plan, the mockups it was chosen from, screenshot |
+
+## Credits
+
+- App icons: [Tabler Icons](https://github.com/tabler/tabler-icons) outline set (MIT), see `icons/vendor/tabler/`.
+- Fonts: [Doto](https://fonts.google.com/specimen/Doto), [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk),
+  [Space Mono](https://fonts.google.com/specimen/Space+Mono) (SIL OFL), downloaded at install time.
+- Folder icons: [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) (GPL-3.0), recoloured at build time.
+
+## License
+
+MIT © Hüseyin Tülü
