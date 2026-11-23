@@ -64,17 +64,17 @@ kw kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae
 kw kwinrc org.kde.kdecoration2 theme __aurorae__svg__Duman
 kw kwinrc org.kde.kdecoration2 ButtonsOnLeft ""
 kw kwinrc org.kde.kdecoration2 ButtonsOnRight "IAX"
-kw kdeglobals General font "IBM Plex Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-kw kdeglobals General menuFont "IBM Plex Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-kw kdeglobals General toolBarFont "IBM Plex Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-kw kdeglobals General smallestReadableFont "IBM Plex Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-kw kdeglobals General fixed "IBM Plex Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-kw kdeglobals WM activeFont "IBM Plex Sans,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
+kw kdeglobals General font "Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+kw kdeglobals General menuFont "Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+kw kdeglobals General toolBarFont "Space Grotesk,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+kw kdeglobals General smallestReadableFont "Space Grotesk,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+kw kdeglobals General fixed "Space Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+kw kdeglobals WM activeFont "Space Grotesk,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1"
 # GTK: buttons on the right, Duman icons/font, no Mac title buttons
 for v in 3.0 4.0; do
     s="$HOME/.config/gtk-$v/settings.ini"
     [[ -f "$s" ]] || continue
-    sed -i -e 's/^gtk-icon-theme-name=.*/gtk-icon-theme-name=Duman/' -e 's/^gtk-font-name=.*/gtk-font-name=IBM Plex Sans,  10/' \
+    sed -i -e 's/^gtk-icon-theme-name=.*/gtk-icon-theme-name=Duman/' -e 's/^gtk-font-name=.*/gtk-font-name=Space Grotesk,  10/' \
            -e 's/^gtk-decoration-layout=.*/gtk-decoration-layout=icon:minimize,maximize,close/' "$s"
     grep -q '^gtk-decoration-layout=' "$s" || echo 'gtk-decoration-layout=icon:minimize,maximize,close' >> "$s"
 done
@@ -82,7 +82,7 @@ printf "@import 'colors.css';\n" > ~/.config/gtk-3.0/gtk.css
 printf "@import 'colors.css';\n@import 'window_decorations.css';\n" > ~/.config/gtk-4.0/gtk.css
 gsettings set org.gnome.desktop.wm.preferences button-layout 'icon:minimize,maximize,close' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface icon-theme Duman 2>/dev/null || true
-gsettings set org.gnome.desktop.interface font-name 'IBM Plex Sans 10' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface font-name 'Space Grotesk 10' 2>/dev/null || true
 # wallpaper: desktop + lock screen
 plasma-apply-wallpaperimage "$HOME/Pictures/Wallpapers/duman.png" >/dev/null || true
 kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$HOME/Pictures/Wallpapers/duman.png"

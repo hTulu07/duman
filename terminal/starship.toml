@@ -23,48 +23,48 @@ read_only_style = "#ff5a5f"
 
 [git_branch]
 symbol = " "
-style = "#eec17a"
-format = "[on](#7a7060) [$symbol$branch]($style) "
+style = "#eeeeec"
+format = "[on](#7d7b76) [$symbol$branch]($style) "
 
 [git_status]
-style = "#e3c06b"
+style = "#ffc300"
 format = "([\\[$all_status$ahead_behind\\]]($style) )"
 
 [c]
 symbol = " "
 style = "#7d7b76"
-format = "[via](#7a7060) [$symbol($version)]($style) "
+format = "[via](#7d7b76) [$symbol($version)]($style) "
 
 [dotnet]
 symbol = "󰪮 "
-style = "#b98a9e"
-format = "[via](#7a7060) [$symbol($version )(🎯 $tfm )]($style)"
+style = "#c78bd6"
+format = "[via](#7d7b76) [$symbol($version )(🎯 $tfm )]($style)"
 detect_files = ["global.json", "Directory.Build.props", "Directory.Build.targets", "Packages.props"]
 detect_extensions = ["csproj", "fsproj", "sln", "slnx"]
 
 [python]
 symbol = " "
-style = "#e3c06b"
-format = '[via](#7a7060) [$symbol($version )(\($virtualenv\) )]($style)'
+style = "#ffc300"
+format = '[via](#7d7b76) [$symbol($version )(\($virtualenv\) )]($style)'
 
 [nodejs]
 symbol = " "
-style = "#9bb57a"
-format = "[via](#7a7060) [$symbol($version )]($style)"
+style = "#8bd17c"
+format = "[via](#7d7b76) [$symbol($version )]($style)"
 
 [java]
 symbol = " "
 style = "#ff5a5f"
-format = "[via](#7a7060) [$symbol($version )]($style)"
+format = "[via](#7d7b76) [$symbol($version )]($style)"
 
 [rust]
 symbol = " "
 style = "#a8121a"
-format = "[via](#7a7060) [$symbol($version )]($style)"
+format = "[via](#7d7b76) [$symbol($version )]($style)"
 
 [cmd_duration]
 min_time = 2000
-style = "#e3c06b"
+style = "#ffc300"
 format = "[ $duration]($style) "
 
 [fill]
@@ -73,10 +73,10 @@ symbol = " "
 [time]
 disabled = false
 time_format = "%H:%M"
-style = "#7a7060"
+style = "#7d7b76"
 format = "[ $time]($style)"
 
 [character]
 success_symbol = "[❯](bold #d71921)"
 error_symbol = "[❯](bold #ff5a5f)"
-vimcmd_symbol = "[❮](bold #9bb57a)"
+vimcmd_symbol = "[❮](bold #8bd17c)"

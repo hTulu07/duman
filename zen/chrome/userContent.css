@@ -6,8 +6,8 @@
     --in-content-box-border-color: #333331 !important;
     --in-content-page-color: #eeeeec !important;
     --in-content-primary-button-background: #d71921 !important;
-    --in-content-primary-button-background-hover: #eec17a !important;
-    --in-content-primary-button-text-color: #191714 !important;
+    --in-content-primary-button-background-hover: #ff3b45 !important;
+    --in-content-primary-button-text-color: #1b1b1b !important;
     --in-content-accent-color: #d71921 !important;
     --in-content-link-color: #d71921 !important;
     --newtab-background-color: #151515 !important;
@@ -18,4 +18,4 @@
 }
 
 /* scrollbars on every site */
-:root { scrollbar-color: #333331 #191714; }
+:root { scrollbar-color: #333331 #1b1b1b; }

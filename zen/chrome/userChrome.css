@@ -1,19 +1,19 @@
 /* Duman — Zen browser chrome, matched to the KDE desktop (Duman.colors + Duman-Classic)
-   titlebar #191714 · window #151515 · view #171512 · button #262626
+   titlebar #1b1b1b · window #151515 · view #171717 · button #262626
    line #333331 · text #eeeeec · dim #7d7b76 · accent #d71921 */
 
 :root {
-  --duman-title: #191714;
+  --duman-title: #1b1b1b;
   --duman-window: #151515;
-  --duman-view: #171512;
+  --duman-view: #171717;
   --duman-button: #262626;
   --duman-button-hover: #2b2b2a;
   --duman-line: #333331;
   --duman-text: #eeeeec;
   --duman-dim: #7d7b76;
   --duman-accent: #d71921;
-  --duman-accent-soft: rgba(122, 168, 255, 0.14);
-  --duman-radius: 4px;
+  --duman-accent-soft: rgba(215, 25, 33, 0.16);
+  --duman-radius: 12px;
 
   /* Zen theme variables */
   --zen-primary-color: var(--duman-accent) !important;
@@ -194,7 +194,7 @@ menuitem:hover, menu:hover, menuitem[_moz-menuactive], menu[_moz-menuactive] {
 menuseparator { border-color: var(--duman-line) !important; }
 
 * { scrollbar-color: var(--duman-line) transparent; scrollbar-width: thin; }
-::selection { background: rgba(122, 168, 255, 0.35); color: var(--duman-text); }
+::selection { background: rgba(215, 25, 33, 0.4); color: var(--duman-text); }
 
 /* Zen's floating search box (Ctrl+L / new tab) */
 #urlbar[zen-floating-urlbar="true"] .urlbar-background {
