@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hüseyin Tülü"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "Month at a glance",
+        "Icon": "preferences-desktop",
+        "Id": "org.duman.widget.calendar",
+        "License": "MIT",
+        "Name": "Duman Calendar",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

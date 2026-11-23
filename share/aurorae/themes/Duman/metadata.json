@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hüseyin Tülü"
+            }
+        ],
+        "Description": "Warm graphite decoration with quiet buttons",
+        "Id": "Duman",
+        "License": "MIT",
+        "Name": "Duman",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

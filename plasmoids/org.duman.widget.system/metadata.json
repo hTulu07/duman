@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hüseyin Tülü"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Duman version, uptime and live CPU, memory, disk and battery",
+        "Icon": "preferences-desktop",
+        "Id": "org.duman.widget.system",
+        "License": "MIT",
+        "Name": "Duman System",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

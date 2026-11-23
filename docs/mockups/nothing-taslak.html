@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Nothing Rice Taslakları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D71921}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:"Space Grotesk",sans-serif;padding:32px 0 80px}
+.head{width:1280px;margin:0 auto 8px}
+.head h1{font-family:Doto;font-weight:900;font-size:44px;letter-spacing:2px}
+.head p{color:#999;margin-top:6px;font-size:15px}
+section{width:1280px;margin:48px auto 0}
+.label{display:flex;align-items:baseline;gap:16px;margin-bottom:12px}
+.label b{font-family:Doto;font-weight:900;font-size:40px;color:var(--red)}
+.label h2{font-size:24px;font-weight:600}
+.label span{color:#999;font-size:14px}
+.swatch{display:flex;gap:8px;margin:0 0 14px}
+.swatch i{display:flex;align-items:flex-end;width:92px;height:40px;border-radius:8px;padding:4px 7px;font:11px "Space Mono";font-style:normal;border:1px solid #333}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.notes div{background:#151515;border:1px solid #262626;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#bbb;line-height:1.45}
+.notes div strong{color:#fff;display:block;margin-bottom:3px;font-size:14px}
+
+.screen{position:relative;width:1280px;height:720px;overflow:hidden;border-radius:14px;border:1px solid #2a2a2a}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.dot{font-family:Doto;font-weight:900}
+.mono{font-family:"Space Mono",monospace}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ───────── A: GLYPH ───────── */
+#A{background:#000;color:#f2f2f2;--h1:#4BE3A2;--h2:#fff}
+#A .sun{position:absolute;width:560px;height:560px;border-radius:50%;left:340px;top:250px;
+ background:radial-gradient(circle at 50% 30%,#2a2a2a,#0d0d0d 70%)}
+#A .sun2{position:absolute;width:300px;height:300px;border-radius:50%;left:770px;top:90px;border:1px dashed #333}
+#A .grid{position:absolute;inset:0;background-image:radial-gradient(#1c1c1c 1.2px,transparent 1.3px);background-size:18px 18px}
+#A .bar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;align-items:center;padding:0 16px;font-size:13px;gap:18px}
+#A .bar .c{position:absolute;left:50%;transform:translateX(-50%);font-family:Doto;font-weight:900;font-size:16px;letter-spacing:1px}
+#A .bar .r{margin-left:auto;display:flex;gap:12px;align-items:center;color:#bbb}
+#A .logo{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+#A .card{position:absolute;background:#0e0e0e;border:1px solid #232323;border-radius:22px;padding:16px}
+#A .card .t{font:11px "Space Mono";color:#888;letter-spacing:1px;text-transform:uppercase}
+#A .glyph{position:absolute;height:3px;width:46px;border-radius:3px;background:var(--red);box-shadow:0 0 12px var(--red);top:-2px;left:24px}
+#A .glyph.w{background:#fff;box-shadow:0 0 12px #fff;left:78px;width:18px}
+#A .ring{width:112px;height:112px;border-radius:50%;margin:10px auto 4px;display:grid;place-items:center;
+ background:conic-gradient(var(--red) 0 38%,#1e1e1e 38% 100%);-webkit-mask:radial-gradient(circle,transparent 46px,#000 47px)}
+#A .ringv{position:absolute;left:0;right:0;top:72px;text-align:center;font-family:Doto;font-weight:900;font-size:30px}
+#A .row{display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px;color:#bbb}
+#A .bars{display:flex;gap:3px;align-items:flex-end;height:48px;margin-top:10px}
+#A .bars i{flex:1;background:var(--h1);border-radius:2px;opacity:.9}
+#A .clock{font-size:76px;line-height:1;letter-spacing:2px}
+#A .art{width:100%;height:150px;border-radius:14px;background:
+ linear-gradient(135deg,#3a3a3a,#111),repeating-linear-gradient(45deg,#ffffff10 0 2px,transparent 2px 6px);filter:grayscale(1)}
+#A .prog{height:4px;background:#222;border-radius:4px;margin:12px 0 6px;position:relative}
+#A .prog::before{content:"";position:absolute;left:0;top:0;bottom:0;width:42%;background:var(--red);border-radius:4px}
+#A .ctl{display:flex;justify-content:center;gap:26px;margin-top:8px}
+#A .dock{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:9px 12px;border-radius:22px;background:#0e0e0ecc;border:1px solid #262626}
+#A .dock div{width:46px;height:46px;border-radius:14px;background:#181818;display:grid;place-items:center;position:relative;color:#ddd}
+#A .dock div.on::after{content:"";position:absolute;bottom:-6px;width:14px;height:3px;border-radius:3px;background:var(--red);box-shadow:0 0 8px var(--red)}
+#A .dock div.on2::after{content:"";position:absolute;bottom:-6px;width:4px;height:3px;border-radius:3px;background:#fff}
+#A .win{position:absolute;left:330px;top:120px;width:600px;height:400px;background:#0c0c0c;border:1px solid #262626;border-radius:16px;overflow:hidden}
+#A .tb{height:38px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#ccc;border-bottom:1px solid #1d1d1d}
+#A .tb .btn{margin-left:auto;display:flex;gap:9px}
+#A .tb .btn i{width:12px;height:12px;border-radius:50%;background:#444}
+#A .tb .btn i:last-child{background:var(--red)}
+#A .term{padding:14px 18px;font:13px/1.7 "Space Mono";color:#ccc}
+#A .term .g{color:var(--h1)} #A .term .rd{color:var(--red)}
+
+/* ───────── B: ŞEFFAF ───────── */
+#B{background:#d9d9d6;color:#111;--h1:#FFC300;--h2:#1a1a1a}
+#B .pcb{position:absolute;inset:0;background:
+ linear-gradient(90deg,#00000012 1px,transparent 1px) 0 0/80px 80px,
+ linear-gradient(#00000012 1px,transparent 1px) 0 0/80px 80px}
+#B .coil{position:absolute;left:120px;top:150px;width:330px;height:330px;border-radius:50%;
+ background:repeating-radial-gradient(circle,#a9a59c 0 2px,#c9c6bf 2px 7px);opacity:.75}
+#B .coil::after{content:"";position:absolute;inset:120px;border-radius:50%;background:#d9d9d6}
+#B .strip{position:absolute;left:452px;top:300px;width:300px;height:3px;background:#a9a59c}
+#B .lbl{position:absolute;font:10px "Space Mono";color:#555;letter-spacing:1px}
+#B .screw{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(#888 30%,#bbb 32%);border:1px solid #999}
+#B .bigclock{position:absolute;left:600px;top:120px;font-size:150px;line-height:.9;color:#111;letter-spacing:4px}
+#B .bigclock small{display:block;font:14px "Space Mono";letter-spacing:3px;margin-top:14px;color:#444}
+#B .bar{position:absolute;bottom:0;left:0;right:0;height:52px;background:#f4f4f2;border-top:1px solid #bbb;display:flex;align-items:center;padding:0 14px;gap:8px}
+#B .bar .k{width:36px;height:36px;border-radius:50%;background:#111;display:grid;place-items:center}
+#B .bar .k i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+#B .bar .ap{width:40px;height:40px;border-radius:50%;background:#e2e2df;display:grid;place-items:center;position:relative;color:#111}
+#B .bar .ap.on{background:#111;color:#fff}
+#B .bar .r{margin-left:auto;display:flex;align-items:center;gap:14px;font:12px "Space Mono"}
+#B .bar .pill{background:#111;color:#fff;border-radius:20px;padding:6px 12px}
+#B .tiles{position:absolute;right:22px;top:22px;display:grid;grid-template-columns:150px 150px;gap:12px}
+#B .tile{height:150px;border-radius:28px;background:#f4f4f2;padding:16px;position:relative;box-shadow:0 1px 0 #fff inset,0 6px 20px #0000001a}
+#B .tile.dk{background:#111;color:#fff}
+#B .tile.wide{grid-column:span 2}
+#B .tile .t{font:10px "Space Mono";letter-spacing:1px;color:#777;text-transform:uppercase}
+#B .tile.dk .t{color:#999}
+#B .big{font-size:52px;line-height:1;margin-top:14px}
+#B .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+#B .dots i{aspect-ratio:1;border-radius:50%;background:#ccc}
+#B .dots i.on{background:var(--red)}
+#B .battery{display:flex;gap:3px;margin-top:22px}
+#B .battery i{flex:1;height:30px;border-radius:4px;background:var(--h1)}
+#B .battery i.off{background:#333}
+#B .win{position:absolute;left:520px;top:340px;width:420px;height:300px;background:#f4f4f2;border-radius:18px;border:1px solid #c4c4c0;box-shadow:0 18px 40px #00000030;overflow:hidden}
+#B .tb{height:36px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#333;border-bottom:1px solid #ddd}
+#B .tb .btn{margin-left:auto;display:flex;gap:10px;align-items:center}
+#B .tb .btn i{width:14px;height:2px;background:#333}
+#B .tb .btn i:last-child{width:12px;height:12px;border-radius:50%;background:var(--red)}
+#B .files{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:18px}
+#B .files div{text-align:center;font-size:11px;color:#333}
+#B .files div span{display:block;height:54px;border-radius:12px;background:#e2e2df;margin-bottom:6px;position:relative}
+#B .files div span::after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:#bbb}
+#B .files div.y span::after{background:var(--h1)} #B .files div.r span::after{background:var(--red)}
+
+/* ───────── C: MATRİS ───────── */
+#C{background:#101012;color:#e8e8e8;--h1:#2F6BFF;--h2:#B8F34A}
+#C .grid{position:absolute;inset:0;background-image:radial-gradient(#26262b 1.4px,transparent 1.5px);background-size:14px 14px}
+#C .lit{position:absolute;inset:0;background:radial-gradient(600px 380px at 62% 55%,#D7192122,transparent 70%),radial-gradient(500px 300px at 30% 20%,#2F6BFF1a,transparent 70%)}
+#C .side{position:absolute;left:0;top:0;bottom:0;width:64px;background:#0b0b0d;border-right:1px solid #222;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:12px}
+#C .side .m{font-family:Doto;font-weight:900;color:var(--red);font-size:26px;line-height:1}
+#C .side .ap{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#bbb;position:relative}
+#C .side .ap.on{background:#1c1c20;color:#fff}
+#C .side .ap.on::before{content:"";position:absolute;left:-11px;width:3px;height:20px;border-radius:2px;background:var(--red)}
+#C .side .ap.b::before{content:"";position:absolute;left:-11px;width:3px;height:8px;border-radius:2px;background:var(--h1)}
+#C .side .bot{margin-top:auto;text-align:center;font-family:Doto;font-weight:900;font-size:17px;line-height:1.05}
+#C .col{position:absolute;right:16px;top:16px;bottom:16px;width:300px;display:flex;flex-direction:column;gap:12px}
+#C .card{background:#0b0b0dee;border:1px solid #232328;border-radius:18px;padding:14px 16px}
+#C .t{font:10.5px "Space Mono";letter-spacing:1.5px;color:#777;text-transform:uppercase;display:flex;justify-content:space-between}
+#C .t em{font-style:normal;color:var(--h2)}
+#C .mat{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-top:10px}
+#C .mat i{aspect-ratio:1;border-radius:50%;background:#222}
+#C .mat i.r{background:var(--red)} #C .mat i.b{background:var(--h1)} #C .mat i.g{background:var(--h2)}
+#C .hero{font-size:64px;line-height:1;margin:6px 0 2px}
+#C .np{display:flex;gap:12px;align-items:center;margin-top:10px}
+#C .np .art{width:58px;height:58px;border-radius:10px;background:linear-gradient(135deg,var(--h1),#0d1a40)}
+#C .wave{display:flex;gap:2px;align-items:center;height:26px;margin-top:10px}
+#C .wave i{flex:1;background:var(--red);border-radius:2px}
+#C .win{position:absolute;left:110px;top:70px;width:760px;height:500px;background:#0d0d10;border:1px solid #26262c;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px #00000080}
+#C .tb{height:36px;display:flex;align-items:center;padding:0 14px;gap:10px;font:12px "Space Mono";color:#aaa;border-bottom:1px solid #1d1d22}
+#C .tb .btn{margin-left:auto;display:flex;gap:14px;font:14px "Space Mono"}
+#C .tb .btn span:last-child{color:var(--red)}
+#C .code{padding:16px 20px;font:13px/1.75 "Space Mono";color:#bbb}
+#C .code .k{color:var(--red)} #C .code .s{color:var(--h2)} #C .code .f{color:#7aa2ff} #C .code .c{color:#555}
+#C .ln{color:#3a3a40;display:inline-block;width:28px}
+#C .tray{position:absolute;left:84px;bottom:14px;display:flex;gap:16px;font:12px "Space Mono";color:#999;align-items:center}
+#C .tray b{color:var(--h2);font-weight:400}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="term" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol>
+ <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+ <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></symbol>
+ <symbol id="game" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/></symbol>
+ <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+ <symbol id="note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM5 5v14"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol>
+ <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/></symbol>
+ <symbol id="vol" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+</svg>
+
+<div class="head">
+ <h1>NOTHING / KENDİ RICE'IMIZ</h1>
+ <p>Üç farklı yön. Hepsinde kırmızı ana renk + 1–2 yardımcı renk, yan kartlar, noktalı yazı ve grenli doku var. Seç ya da karıştır: "A'nın kartları + C'nin renkleri" gibi.</p>
+</div>
+
+<!-- ================= A ================= -->
+<section>
+ <div class="label"><b>A</b><h2>Glyph</h2><span>Siyah zemin · kırmızı + beyaz + nane yeşili · telefonun arka ışıkları gibi parlayan şeritler</span></div>
+ <div class="swatch"><i style="background:#000;color:#888">#000000</i><i style="background:#D71921">#D71921</i><i style="background:#f2f2f2;color:#000">#F2F2F2</i><i style="background:#4BE3A2;color:#000">#4BE3A2</i></div>
+ <div class="screen grain" id="A">
+  <div class="grid"></div><div class="sun"></div><div class="sun2"></div>
+  <div class="bar"><div class="logo"></div><b>kitty</b><span style="color:#888">Dosya&nbsp;&nbsp;Düzen&nbsp;&nbsp;Görünüm</span>
+   <div class="c">PZT 23.11 · 08:54</div>
+   <div class="r"><svg class="i" style="width:16px"><use href="#wifi"/></svg><svg class="i" style="width:16px"><use href="#vol"/></svg><span class="mono" style="font-size:12px">%82</span></div></div>
+
+  <div class="card" style="left:16px;top:46px;width:220px;height:200px"><span class="glyph"></span><span class="glyph w"></span>
+   <div class="t">CPU</div><div class="ring"></div><div class="ringv">38%</div>
+   <div class="row"><span>4.2 GHz</span><span>61°C</span></div></div>
+  <div class="card" style="left:16px;top:258px;width:220px;height:150px"><div class="t">RAM</div>
+   <div class="dot" style="font-size:34px;margin-top:8px">9.4<span style="font-size:16px;color:#888"> / 16 GB</span></div>
+   <div class="prog" style="margin-top:14px"></div></div>
+  <div class="card" style="left:16px;top:420px;width:220px;height:200px"><div class="t">AĞ</div>
+   <div class="bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:20%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:25%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:85%"></i></div>
+   <div class="row"><span style="color:var(--h1)">↓ 4.8 MB/s</span><span>↑ 210 KB/s</span></div></div>
+
+  <div class="win"><div class="tb"><svg class="i" style="width:15px;margin-right:8px"><use href="#term"/></svg>~ — kitty<div class="btn"><i></i><i></i><i></i></div></div>
+   <div class="term"><span class="rd">●</span> huseyin <span class="g">~/Projects</span><br>❯ fastfetch<br><br>
+   <span class="dot" style="font-size:34px;color:#fff">FEDORA</span><br>
+   <span class="rd">os</span>&nbsp;&nbsp;&nbsp;&nbsp;Fedora 44 KDE<br><span class="rd">wm</span>&nbsp;&nbsp;&nbsp;&nbsp;KWin (Wayland)<br><span class="rd">theme</span> Glyph<br><span class="g">●●●●●●●○○○</span> pil %82</div></div>
+
+  <div class="card" style="right:16px;top:46px;width:260px;height:310px"><span class="glyph"></span>
+   <div class="t">ŞİMDİ ÇALIYOR</div><div class="art" style="margin-top:10px"></div>
+   <div style="margin-top:10px;font-weight:600">Black and Red</div><div style="font-size:12px;color:#888">Reignwolf</div>
+   <div class="prog"></div><div class="ctl"><svg class="i"><use href="#prev"/></svg><svg class="i" style="color:var(--red)"><use href="#play"/></svg><svg class="i"><use href="#next"/></svg></div></div>
+  <div class="card" style="right:16px;top:368px;width:260px;height:120px;display:flex;justify-content:space-between;align-items:center">
+   <div><div class="t">ISTANBUL</div><div class="dot" style="font-size:54px;line-height:1;margin-top:6px">14°</div></div>
+   <div style="text-align:right;font-size:12px;color:#888">Parçalı bulutlu<br><span style="color:var(--h1)">yağmur yok</span></div></div>
+  <div class="card" style="right:16px;top:500px;width:260px;height:120px;display:grid;place-items:center">
+   <div class="dot clock">08<span style="color:var(--red)">:</span>54</div></div>
+
+  <div class="dock">
+   <div class="on"><svg class="i"><use href="#term"/></svg></div><div class="on2"><svg class="i"><use href="#folder"/></svg></div>
+   <div class="on2"><svg class="i"><use href="#globe"/></svg></div><div><svg class="i"><use href="#code"/></svg></div>
+   <div><svg class="i"><use href="#music"/></svg></div><div><svg class="i"><use href="#chat"/></svg></div>
+   <div><svg class="i"><use href="#note"/></svg></div><div><svg class="i"><use href="#game"/></svg></div><div><svg class="i"><use href="#gear"/></svg></div></div>
+ </div>
+ <div class="notes">
+  <div><strong>Düzen</strong>İnce üst bar ve ortada noktalı tarih/saat; solda sistem, sağda müzik/hava/saat kartları; altta yüzen dock.</div>
+  <div><strong>Glyph ışıkları</strong>Kartların üst kenarında kırmızı-beyaz ışık şeritleri var. Müzik çalarken ya da bildirim gelince yanıp sönebilir.</div>
+  <div><strong>Renkler</strong>Kırmızı aktif ve önemli yerlerde, nane yeşili ağ ve "iyi durumda" bilgisinde, beyaz ikincil vurgularda.</div>
+ </div>
+</section>
+
+<!-- ================= B ================= -->
+<section>
+ <div class="label"><b>B</b><h2>Şeffaf</h2><span>Nothing Phone'un şeffaf arka kapağı · açık gri devre zemin · kırmızı + sarı + siyah</span></div>
+ <div class="swatch"><i style="background:#d9d9d6;color:#000">#D9D9D6</i><i style="background:#111;color:#888">#111111</i><i style="background:#D71921">#D71921</i><i style="background:#FFC300;color:#000">#FFC300</i></div>
+ <div class="screen grain" id="B">
+  <div class="pcb"></div><div class="coil"></div><div class="strip"></div>
+  <div class="lbl" style="left:120px;top:122px">WIRELESS CHARGING · 15W</div><div class="lbl" style="left:470px;top:310px">GLYPH-03</div>
+  <div class="lbl" style="left:40px;top:40px">NOTHING / FEDORA 44</div>
+  <div class="screw" style="left:40px;top:600px"></div><div class="screw" style="left:470px;top:600px"></div><div class="screw" style="left:40px;top:70px"></div>
+  <div class="bigclock dot">08:54<small>PAZARTESİ · 23 KASIM</small></div>
+
+  <div class="tiles">
+   <div class="tile dk"><div class="t">PİL</div><div class="dot big" style="color:#fff">82</div><div class="battery"><i></i><i></i><i></i><i></i><i class="off"></i></div></div>
+   <div class="tile"><div class="t">ISTANBUL</div><div class="dot big">14°</div><div style="font-size:12px;margin-top:10px;color:#555">parçalı bulutlu</div></div>
+   <div class="tile wide"><div class="t">CPU · 24 ÇEKİRDEK</div>
+    <div class="dots" style="grid-template-columns:repeat(20,1fr)">
+     <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+     <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div style="display:flex;justify-content:space-between;font:12px 'Space Mono';margin-top:12px"><span>CPU 38%</span><span>RAM 9.4 GB</span><span>61°C</span></div></div>
+   <div class="tile wide dk" style="display:flex;gap:14px;align-items:center">
+    <div style="width:110px;height:110px;border-radius:50%;background:repeating-radial-gradient(circle,#222 0 2px,#111 2px 5px);display:grid;place-items:center"><i style="width:22px;height:22px;border-radius:50%;background:var(--red)"></i></div>
+    <div style="flex:1"><div class="t">ŞİMDİ ÇALIYOR</div><div style="margin-top:8px;font-weight:600">Black and Red</div><div style="font-size:12px;color:#999">Reignwolf</div>
+     <div style="display:flex;gap:18px;margin-top:14px;color:#fff"><svg class="i"><use href="#prev"/></svg><svg class="i" style="color:var(--h1)"><use href="#play"/></svg><svg class="i"><use href="#next"/></svg></div></div></div>
+  </div>
+
+  <div class="win"><div class="tb">Dolphin — Ev<div class="btn"><i></i><i></i><i></i></div></div>
+   <div class="files"><div class="r"><span></span>Projects</div><div class="y"><span></span>Okul</div><div><span></span>İndirilenler</div><div><span></span>Resimler</div>
+   <div><span></span>Müzik</div><div class="y"><span></span>Vize</div><div><span></span>Belgeler</div><div><span></span>Oyunlar</div></div></div>
+
+  <div class="bar"><div class="k"><i></i></div>
+   <div class="ap on"><svg class="i"><use href="#folder"/></svg></div><div class="ap"><svg class="i"><use href="#term"/></svg></div><div class="ap"><svg class="i"><use href="#globe"/></svg></div>
+   <div class="ap"><svg class="i"><use href="#code"/></svg></div><div class="ap"><svg class="i"><use href="#music"/></svg></div><div class="ap"><svg class="i"><use href="#chat"/></svg></div><div class="ap"><svg class="i"><use href="#game"/></svg></div>
+   <div class="r"><svg class="i" style="width:16px"><use href="#wifi"/></svg><svg class="i" style="width:16px"><use href="#vol"/></svg><span class="pill">● 2 bildirim</span><span class="dot" style="font-size:18px">08:54</span></div></div>
+ </div>
+ <div class="notes">
+  <div><strong>Düzen</strong>Kartlar Nothing OS widget'ları gibi sağ üstte kare ve yuvarlak köşeli. Saat duvar kağıdının üstünde büyük duruyor. Alt bar tam genişlikte.</div>
+  <div><strong>Farkı</strong>Açık renkli tek seçenek bu. Zemin, şeffaf telefonun içi gibi: bobin, vidalar, teknik yazılar. Pencereler de açık gri.</div>
+  <div><strong>Renkler</strong>Siyah kartlar kontrast sağlıyor. Kırmızı aktif şeyleri, sarı uyarı ve pil gibi bilgileri gösteriyor.</div>
+ </div>
+</section>
+
+<!-- ================= C ================= -->
+<section>
+ <div class="label"><b>C</b><h2>Matris</h2><span>Koyu gri noktalı ızgara · kırmızı + elektrik mavisi + limon · her şey nokta ekran gibi</span></div>
+ <div class="swatch"><i style="background:#101012;color:#888">#101012</i><i style="background:#D71921">#D71921</i><i style="background:#2F6BFF">#2F6BFF</i><i style="background:#B8F34A;color:#000">#B8F34A</i></div>
+ <div class="screen grain" id="C">
+  <div class="grid"></div><div class="lit"></div>
+  <div class="side"><div class="m">N</div>
+   <div class="ap on"><svg class="i"><use href="#code"/></svg></div><div class="ap b"><svg class="i"><use href="#globe"/></svg></div><div class="ap"><svg class="i"><use href="#term"/></svg></div>
+   <div class="ap"><svg class="i"><use href="#folder"/></svg></div><div class="ap"><svg class="i"><use href="#music"/></svg></div><div class="ap"><svg class="i"><use href="#chat"/></svg></div><div class="ap"><svg class="i"><use href="#game"/></svg></div>
+   <div class="bot">08<br><span style="color:var(--red)">··</span><br>54</div></div>
+
+  <div class="win"><div class="tb"><span style="color:var(--red)">●</span> main.dart — kitap-okuma<div class="btn"><span>—</span><span>□</span><span>✕</span></div></div>
+   <div class="code">
+    <span class="ln">1</span><span class="k">import</span> <span class="s">'package:flutter/material.dart'</span>;<br>
+    <span class="ln">2</span><br>
+    <span class="ln">3</span><span class="k">void</span> <span class="f">main</span>() =&gt; <span class="f">runApp</span>(<span class="k">const</span> <span class="f">KitapApp</span>());<br>
+    <span class="ln">4</span><br>
+    <span class="ln">5</span><span class="k">class</span> <span class="f">KitapApp</span> <span class="k">extends</span> StatelessWidget {<br>
+    <span class="ln">6</span>&nbsp;&nbsp;<span class="c">// nokta matris tema</span><br>
+    <span class="ln">7</span>&nbsp;&nbsp;<span class="k">final</span> accent = Color(<span class="s">0xFFD71921</span>);<br>
+    <span class="ln">8</span>}</div></div>
+
+  <div class="col">
+   <div class="card"><div class="t">SAAT <em>● çevrimiçi</em></div><div class="dot hero">08:54</div><div class="mono" style="font-size:12px;color:#888">PZT 23 KAS · 14° ISTANBUL</div></div>
+   <div class="card"><div class="t">SİSTEM <em>%82 pil</em></div>
+    <div class="mat">
+     <i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+     <i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+     <i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div style="display:flex;justify-content:space-between;font:11px 'Space Mono';margin-top:8px;color:#999"><span style="color:var(--red)">CPU 38</span><span style="color:#7aa2ff">RAM 59</span><span style="color:var(--h2)">PİL 82</span></div></div>
+   <div class="card"><div class="t">ŞİMDİ ÇALIYOR</div>
+    <div class="np"><div class="art"></div><div><div style="font-weight:600">Black and Red</div><div style="font-size:12px;color:#888">Reignwolf</div></div></div>
+    <div class="wave"><i style="height:30%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:25%"></i><i style="height:75%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:30%;opacity:.3"></i><i style="height:55%;opacity:.3"></i><i style="height:20%;opacity:.3"></i><i style="height:45%;opacity:.3"></i><i style="height:60%;opacity:.3"></i><i style="height:35%;opacity:.3"></i></div></div>
+   <div class="card" style="flex:1"><div class="t">BİLDİRİMLER <em>2</em></div>
+    <div style="margin-top:10px;font-size:13px;line-height:1.5"><span style="color:var(--red)">●</span> WhatsApp · Kerem: vize yarın mı?<br><span style="color:#7aa2ff">●</span> Steam · indirme bitti</div></div>
+  </div>
+  <div class="tray"><svg class="i" style="width:15px"><use href="#wifi"/></svg><svg class="i" style="width:15px"><use href="#vol"/></svg><span>SSID ev-5g</span><b>● GameMode kapalı</b></div>
+ </div>
+ <div class="notes">
+  <div><strong>Düzen</strong>Görev çubuğu solda dikey duruyor, ekranın yüksekliği koda ve pencerelere kalıyor. Bütün kartlar sağda tek bir sütunda.</div>
+  <div><strong>Nokta ekran</strong>CPU, RAM ve pil nokta satırlarıyla gösteriliyor, telefonun Glyph Matrix ekranı gibi. Saat de noktalı.</div>
+  <div><strong>Renkler</strong>En renkli seçenek bu: kırmızı CPU ve aktif şeyler, mavi RAM ve tarayıcı, limon pil ve "iyi durumda" bilgisi.</div>
+ </div>
+</section>
+<script>
+function fit(){document.body.style.zoom=Math.min(1,(innerWidth-40)/1280)}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

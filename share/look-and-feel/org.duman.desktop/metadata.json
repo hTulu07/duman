@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.duman.desktop",
+        "Name": "Duman",
+        "Description": "Duman splash screen",
+        "License": "MIT",
+        "Authors": [{ "Name": "Hüseyin Tülü" }]
+    }
+}

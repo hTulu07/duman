@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Hüseyin Tülü" }],
+        "Category": "System Information",
+        "Description": "Duman control card: clock, quick toggles, sound output and notifications",
+        "Icon": "preferences-system",
+        "Id": "org.duman.control",
+        "License": "MIT",
+        "Name": "Duman Control",
+        "Version": "1.0",
+        "FormFactors": ["desktop"]
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

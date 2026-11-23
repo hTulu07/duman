@@ -1,0 +1,4 @@
+build/
+icons/Duman/
+__pycache__/
+plasmoids/org.duman.*/contents/ui/Theme.qml

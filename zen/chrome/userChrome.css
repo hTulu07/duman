@@ -1,0 +1,209 @@
+/* Duman — Zen browser chrome, matched to the KDE desktop (Duman.colors + Duman-Classic)
+   titlebar #191714 · window #1c1a17 · view #171512 · button #2a2620
+   line #33302a · text #e8e2d6 · dim #9a9282 · accent #e0a04a */
+
+:root {
+  --duman-title: #191714;
+  --duman-window: #1c1a17;
+  --duman-view: #171512;
+  --duman-button: #2a2620;
+  --duman-button-hover: #2e2a24;
+  --duman-line: #33302a;
+  --duman-text: #e8e2d6;
+  --duman-dim: #9a9282;
+  --duman-accent: #e0a04a;
+  --duman-accent-soft: rgba(122, 168, 255, 0.14);
+  --duman-radius: 4px;
+
+  /* Zen theme variables */
+  --zen-primary-color: var(--duman-accent) !important;
+  --zen-colors-primary: var(--duman-button) !important;
+  --zen-colors-secondary: var(--duman-button) !important;
+  --zen-colors-tertiary: var(--duman-window) !important;
+  --zen-colors-border: var(--duman-line) !important;
+  --zen-colors-border-contrast: var(--duman-line) !important;
+  --zen-colors-hover-bg: var(--duman-button-hover) !important;
+  --zen-colors-input-bg: var(--duman-view) !important;
+  --zen-colors-primary-foreground: var(--duman-text) !important;
+  --zen-input-border-color: var(--duman-line) !important;
+  --zen-toolbar-element-bg: var(--duman-button) !important;
+  --zen-toolbar-element-bg-hover: var(--duman-button-hover) !important;
+  --zen-dialog-background: var(--duman-button) !important;
+  --zen-in-content-dialog-background: var(--duman-button) !important;
+  --zen-urlbar-background: var(--duman-button) !important;
+  --zen-sidebar-themed-icon-fill: var(--duman-accent) !important;
+
+  /* flat window colour everywhere — no workspace gradients, no grain */
+  --zen-main-browser-background: var(--duman-window) !important;
+  --zen-main-browser-background-toolbar: var(--duman-window) !important;
+  --zen-main-browser-background-old: var(--duman-window) !important;
+  --zen-main-browser-background-toolbar-old: var(--duman-window) !important;
+  --zen-themed-toolbar-bg: var(--duman-window) !important;
+  --zen-themed-toolbar-bg-transparent: var(--duman-window) !important;
+  --zen-grainy-background-opacity: 0 !important;
+
+  /* square-ish shapes like the Duman-Classic buttons */
+  --zen-border-radius: 6px !important;
+  --zen-webview-border-radius: var(--duman-radius) !important;
+  --zen-squircle-value: 1 !important;
+  --zen-element-separation: 6px !important;
+  --zen-appcontent-border: 1px solid var(--duman-line) !important;
+  --zen-big-shadow: none !important;
+  --tab-border-radius: var(--duman-radius) !important;
+  --toolbarbutton-border-radius: var(--duman-radius) !important;
+
+  /* Firefox variables */
+  --toolbar-bgcolor: var(--duman-window) !important;
+  --toolbar-color: var(--duman-text) !important;
+  --toolbar-field-background-color: var(--duman-view) !important;
+  --toolbar-field-focus-background-color: var(--duman-view) !important;
+  --toolbar-field-color: var(--duman-text) !important;
+  --toolbar-field-focus-color: var(--duman-text) !important;
+  --toolbar-field-border-color: var(--duman-line) !important;
+  --toolbar-field-focus-border-color: var(--duman-accent) !important;
+  --toolbarbutton-hover-background: var(--duman-button-hover) !important;
+  --toolbarbutton-active-background: var(--duman-accent-soft) !important;
+  --lwt-text-color: var(--duman-text) !important;
+  --arrowpanel-background: var(--duman-button) !important;
+  --arrowpanel-color: var(--duman-text) !important;
+  --arrowpanel-border-color: var(--duman-line) !important;
+  --arrowpanel-border-radius: 6px !important;
+  --panel-separator-color: var(--duman-line) !important;
+  --focus-outline-color: var(--duman-accent) !important;
+  --tab-selected-bgcolor: var(--duman-button) !important;
+  --sidebar-background-color: var(--duman-window) !important;
+  --sidebar-text-color: var(--duman-text) !important;
+}
+
+#zen-main-app-wrapper, #browser, #navigator-toolbox, #titlebar,
+#zen-browser-background, .zen-browser-generic-background {
+  background: var(--duman-window) !important;
+}
+#zen-browser-background::before, #zen-browser-background::after,
+.zen-browser-generic-background::before, .zen-browser-generic-background::after {
+  background: var(--duman-window) !important;
+}
+.zen-browser-grain { display: none !important; }
+
+/* web page: flat panel with a 1px line, like the terminal view inside Konsole */
+#tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer,
+.browserSidebarContainer {
+  border-radius: var(--duman-radius) !important;
+  outline: 1px solid var(--duman-line) !important;
+  outline-offset: -1px;
+  box-shadow: none !important;
+}
+
+/* ── tabs ─────────────────────────────────────────── */
+.tabbrowser-tab .tab-background {
+  border-radius: var(--duman-radius) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+  background: var(--duman-button) !important;
+}
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[multiselected] .tab-background {
+  background: var(--duman-button) !important;
+  border-color: var(--duman-line) !important;
+  box-shadow: inset 2px 0 0 var(--duman-accent) !important;
+}
+.tabbrowser-tab .tab-label { color: var(--duman-dim) !important; }
+.tabbrowser-tab[selected] .tab-label { color: var(--duman-text) !important; }
+.tab-loading-burst, .tab-throbber { color: var(--duman-accent) !important; fill: var(--duman-accent) !important; }
+
+/* pinned / essential tiles get the boxed button look */
+.tabbrowser-tab[zen-essential] .tab-background,
+.tabbrowser-tab[pinned] .tab-background {
+  background: var(--duman-button) !important;
+  border-color: var(--duman-line) !important;
+}
+.tabbrowser-tab[zen-essential][selected] .tab-background,
+.tabbrowser-tab[pinned][selected] .tab-background {
+  border-color: var(--duman-accent) !important;
+  box-shadow: none !important;
+}
+
+/* "+ New Tab" button: plain row, dim text */
+#tabs-newtab-button, .zen-workspace-new-tab-button {
+  background: transparent !important;
+  color: var(--duman-dim) !important;
+  border-radius: var(--duman-radius) !important;
+}
+#tabs-newtab-button:hover { background: var(--duman-button) !important; color: var(--duman-text) !important; }
+
+/* separators */
+.vertical-pinned-tabs-container-separator,
+#zen-workspaces-button + *,
+.zen-workspace-empty-space { border-color: var(--duman-line) !important; }
+.vertical-pinned-tabs-container-separator { background: var(--duman-line) !important; }
+
+/* ── toolbar buttons: boxed, like the titlebar buttons ─────────── */
+toolbarbutton .toolbarbutton-icon,
+toolbarbutton .toolbarbutton-badge-stack,
+toolbarbutton .toolbarbutton-text {
+  border-radius: var(--duman-radius) !important;
+  border: 1px solid transparent !important;
+}
+toolbarbutton:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
+  background: var(--duman-button-hover) !important;
+  border-color: var(--duman-line) !important;
+}
+toolbarbutton:is([open], [checked], :active) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
+  background: var(--duman-accent-soft) !important;
+  border-color: var(--duman-accent) !important;
+}
+
+/* ── url bar ─────────────────────────────────────── */
+:is(#urlbar-background, .urlbar-background) {
+  background: var(--duman-view) !important;
+  border: 1px solid var(--duman-line) !important;
+  border-radius: var(--duman-radius) !important;
+  box-shadow: none !important;
+}
+#urlbar[focused] :is(#urlbar-background, .urlbar-background),
+#urlbar[open] :is(#urlbar-background, .urlbar-background),
+#urlbar[breakout-extend] :is(#urlbar-background, .urlbar-background) {
+  background: var(--duman-button) !important;
+  border-color: var(--duman-accent) !important;
+  border-radius: 6px !important;
+}
+#urlbar { color: var(--duman-text) !important; }
+#urlbar .urlbarView-row[selected],
+#urlbar .urlbarView-row:hover {
+  background: var(--duman-accent-soft) !important;
+  border-radius: var(--duman-radius) !important;
+}
+#urlbar .urlbarView-row[selected] .urlbarView-title { color: var(--duman-text) !important; }
+#urlbar .urlbarView-url, #urlbar .urlbarView-action { color: var(--duman-accent) !important; }
+
+/* ── menus & panels ─────────────────────────────── */
+menupopup, panel {
+  --panel-background: var(--duman-button) !important;
+  --panel-color: var(--duman-text) !important;
+  --panel-border-color: var(--duman-line) !important;
+  --panel-border-radius: 6px !important;
+  --panel-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+}
+menuitem, menu { border-radius: var(--duman-radius) !important; }
+menuitem:hover, menu:hover, menuitem[_moz-menuactive], menu[_moz-menuactive] {
+  background-color: var(--duman-accent-soft) !important;
+  color: var(--duman-text) !important;
+}
+menuseparator { border-color: var(--duman-line) !important; }
+
+* { scrollbar-color: var(--duman-line) transparent; scrollbar-width: thin; }
+::selection { background: rgba(122, 168, 255, 0.35); color: var(--duman-text); }
+
+/* Zen's floating search box (Ctrl+L / new tab) */
+#urlbar[zen-floating-urlbar="true"] .urlbar-background {
+  --zen-urlbar-background-base: var(--duman-button) !important;
+  --zen-urlbar-background-transparent: var(--duman-button) !important;
+  background-color: var(--duman-button) !important;
+  border: 1px solid var(--duman-line) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 18px 60px -10px rgba(0, 0, 0, 0.7) !important;
+}
+#urlbar[zen-floating-urlbar="true"] .urlbarView-body-inner { border-color: var(--duman-line) !important; }
+#urlbar .urlbarView-action { background: var(--duman-accent-soft) !important; border-radius: var(--duman-radius) !important; }

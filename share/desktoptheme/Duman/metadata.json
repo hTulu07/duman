@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hüseyin Tülü"
+            }
+        ],
+        "Description": "Breeze shapes in Duman colors",
+        "Id": "Duman",
+        "License": "MIT",
+        "Name": "Duman",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Theme": {
+        "FallbackTheme": "default"
+    }
+}

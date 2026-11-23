@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hüseyin Tülü"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Current song with album art; the card takes the album colour",
+        "Icon": "preferences-desktop",
+        "Id": "org.duman.widget.nowplaying",
+        "License": "MIT",
+        "Name": "Duman Now Playing",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

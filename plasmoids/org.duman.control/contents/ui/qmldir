@@ -1,0 +1,6 @@
+singleton Theme 1.0 Theme.qml
+DumanSlider 1.0 DumanSlider.qml
+IconButton 1.0 IconButton.qml
+NotificationItem 1.0 NotificationItem.qml
+SectionHeader 1.0 SectionHeader.qml
+Tile 1.0 Tile.qml

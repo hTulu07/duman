@@ -1,0 +1,57 @@
+# Duman GRUB theme: graphite wallpaper, amber mark, warm rounded selection
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#1c1a17"
+terminal-font: "IBM Plex Mono Regular 16"
+terminal-box: "terminal_box_*.png"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
++ image {
+    left = 50%-48
+    top = 20%
+    file = "mark.png"
+}
+
++ boot_menu {
+    left = 50%-320
+    top = 36%
+    width = 640
+    height = 40%
+    item_font = "IBM Plex Mono Regular 22"
+    item_color = "#9a9282"
+    selected_item_color = "#e0a04a"
+    # selection frame is 6px per side: height + spacing must leave room for it
+    item_height = 48
+    item_padding = 10
+    item_spacing = 12
+    icon_width = 32
+    icon_height = 32
+    item_icon_space = 16
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = false
+}
+
++ label {
+    id = "__timeout__"
+    left = 0
+    top = 84%
+    width = 100%
+    align = "center"
+    font = "IBM Plex Mono Regular 16"
+    color = "#9a9282"
+    text = "Starting in %d s"
+}
+
++ label {
+    left = 0
+    top = 84%+30
+    width = 100%
+    align = "center"
+    font = "IBM Plex Mono Regular 16"
+    color = "#5a5246"
+    text = "↑ ↓ choose  ·  Enter boot  ·  e edit  ·  c console"
+}

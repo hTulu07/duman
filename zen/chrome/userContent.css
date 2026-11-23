@@ -1,0 +1,21 @@
+/* Duman — internal pages (new tab, settings, add-ons) */
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: #1c1a17 !important;
+    --in-content-box-background: #2a2620 !important;
+    --in-content-box-border-color: #33302a !important;
+    --in-content-page-color: #e8e2d6 !important;
+    --in-content-primary-button-background: #e0a04a !important;
+    --in-content-primary-button-background-hover: #eec17a !important;
+    --in-content-primary-button-text-color: #191714 !important;
+    --in-content-accent-color: #e0a04a !important;
+    --in-content-link-color: #e0a04a !important;
+    --newtab-background-color: #1c1a17 !important;
+    --newtab-background-color-secondary: #2a2620 !important;
+    --color-accent-primary: #e0a04a !important;
+  }
+  body { background-color: #1c1a17 !important; }
+}
+
+/* scrollbars on every site */
+:root { scrollbar-color: #33302a #191714; }

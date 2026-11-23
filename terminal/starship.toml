@@ -1,0 +1,82 @@
+# Duman — two-line prompt, amber on graphite
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+format = """
+[╭─](#33302a)$os$directory$git_branch$git_status$c$dotnet$python$nodejs$java$rust$cmd_duration$fill$time
+[╰─](#33302a)$character"""
+
+[os]
+disabled = false
+style = "#e0a04a"
+format = "[$symbol]($style) "
+[os.symbols]
+Fedora = " "
+Linux = " "
+
+[directory]
+style = "bold #e0a04a"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " 󰌾"
+read_only_style = "#d0654a"
+
+[git_branch]
+symbol = " "
+style = "#eec17a"
+format = "[on](#7a7060) [$symbol$branch]($style) "
+
+[git_status]
+style = "#e3c06b"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+
+[c]
+symbol = " "
+style = "#9a9282"
+format = "[via](#7a7060) [$symbol($version)]($style) "
+
+[dotnet]
+symbol = "󰪮 "
+style = "#b98a9e"
+format = "[via](#7a7060) [$symbol($version )(🎯 $tfm )]($style)"
+detect_files = ["global.json", "Directory.Build.props", "Directory.Build.targets", "Packages.props"]
+detect_extensions = ["csproj", "fsproj", "sln", "slnx"]
+
+[python]
+symbol = " "
+style = "#e3c06b"
+format = '[via](#7a7060) [$symbol($version )(\($virtualenv\) )]($style)'
+
+[nodejs]
+symbol = " "
+style = "#9bb57a"
+format = "[via](#7a7060) [$symbol($version )]($style)"
+
+[java]
+symbol = " "
+style = "#d0654a"
+format = "[via](#7a7060) [$symbol($version )]($style)"
+
+[rust]
+symbol = " "
+style = "#b37a32"
+format = "[via](#7a7060) [$symbol($version )]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "#e3c06b"
+format = "[ $duration]($style) "
+
+[fill]
+symbol = " "
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "#7a7060"
+format = "[ $time]($style)"
+
+[character]
+success_symbol = "[❯](bold #e0a04a)"
+error_symbol = "[❯](bold #d0654a)"
+vimcmd_symbol = "[❮](bold #9bb57a)"

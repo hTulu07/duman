@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Duman
+X-KDE-PluginInfo-Name=Duman
+X-KDE-ServiceTypes=KWin/Decoration
+X-Plasma-API=javascript
+X-Plasma-MainScript=decoration.svg

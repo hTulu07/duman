@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Hüseyin Tülü" }],
+        "Category": "Application Launchers",
+        "Description": "Compact app launcher for the Duman strip",
+        "Icon": "start-here-symbolic",
+        "Id": "org.duman.menu",
+        "License": "MIT",
+        "Name": "Duman Menu",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

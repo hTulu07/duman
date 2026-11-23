@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Hüseyin Tülü" }],
+        "Category": "Application Launchers",
+        "Description": "Small clock for the Duman strip",
+        "Icon": "start-here-symbolic",
+        "Id": "org.duman.clock",
+        "License": "MIT",
+        "Name": "Duman Clock",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
