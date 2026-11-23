@@ -1,4 +1,4 @@
-// Duman Clock — small HH:mm at the end of the strip; full date in the tooltip.
+// Duman Clock — dot-matrix HH:mm at the end of the bar; full date in the tooltip.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
@@ -24,9 +24,9 @@ PlasmoidItem {
             anchors.centerIn: parent
             text: Qt.formatTime(root.now, "HH:mm")
             color: Theme.text
-            font.family: Theme.mono
-            font.pixelSize: 13
-            font.weight: Font.Medium
+            font.family: Theme.dot
+            font.pixelSize: 20
+            font.weight: Font.Black
         }
     }
 }

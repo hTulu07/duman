@@ -1,4 +1,4 @@
-// Duman Menu — amber button on the strip; opens a compact launcher: search, all apps, session buttons.
+// Duman Menu — black round button with a red dot on the bar; opens a compact launcher: search, all apps, session buttons.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -43,19 +43,21 @@ PlasmoidItem {
     compactRepresentation: MouseArea {
         id: btn
         hoverEnabled: true
-        Layout.preferredWidth: 30
-        Layout.preferredHeight: 30
-        Layout.minimumWidth: 30
+        Layout.preferredWidth: 40
+        Layout.preferredHeight: 40
+        Layout.minimumWidth: 40
         onClicked: root.expanded = !root.expanded
         Rectangle {
             anchors.centerIn: parent
-            width: 26; height: 26
-            radius: Theme.radius
-            color: btn.containsMouse || root.expanded ? Qt.lighter(Theme.accent, 1.1) : Theme.accent
-            Grid {
+            width: 36; height: 36
+            radius: 18
+            color: btn.containsMouse || root.expanded ? Theme.raised : Theme.black
+            border.width: 1
+            border.color: Theme.line2
+            Rectangle {
                 anchors.centerIn: parent
-                columns: 2; spacing: 3
-                Repeater { model: 4; Rectangle { width: 5; height: 5; radius: 1.5; color: Theme.rail } }
+                width: 10; height: 10; radius: 5
+                color: Theme.accent
             }
         }
     }

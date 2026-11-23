@@ -32,8 +32,8 @@ PlasmoidItem {
         glyph: true
         glyphActive: root.playing
         action: () => root.player && root.player.canRaise ? root.player.Raise() : c.run("gtk-launch com.spotify.Client")
-        Layout.preferredWidth: 324
-        Layout.preferredHeight: 162
+        Layout.preferredWidth: 352
+        Layout.preferredHeight: 176
         RowLayout {
             anchors.fill: parent
             spacing: 14

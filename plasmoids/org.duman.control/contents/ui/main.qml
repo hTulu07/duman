@@ -1,5 +1,5 @@
-// Duman Control — the always-visible control card on the desktop: clock, status, quick toggles,
-// sliders, sound output switching, notifications and session buttons.
+// Duman Control — a pill on the bar ("● 2 notifications"); click opens the control card: clock, status,
+// quick toggles, sliders, sound output switching, notifications and session buttons.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -20,8 +20,59 @@ import org.kde.kitemmodels as KItemModels
 
 PlasmoidItem {
     id: root
-    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
-    preferredRepresentation: fullRepresentation
+    preferredRepresentation: compactRepresentation
+    toolTipMainText: "Control"
+    toolTipSubText: notifications.count > 0 ? notifications.count + " notifications" : "No notifications"
+
+    // bar pill; the dot blinks red three times when a notification arrives
+    property int lastCount: 0
+    compactRepresentation: MouseArea {
+        id: pill
+        hoverEnabled: true
+        Layout.preferredWidth: pillBg.width + 8
+        Layout.minimumWidth: Layout.preferredWidth
+        onClicked: root.expanded = !root.expanded
+        Rectangle {
+            id: pillBg
+            anchors.centerIn: parent
+            height: 30
+            width: pillRow.implicitWidth + 26
+            radius: 15
+            color: pill.containsMouse || root.expanded ? Theme.line2 : Theme.raised
+            Row {
+                id: pillRow
+                anchors.centerIn: parent
+                spacing: 8
+                Rectangle {
+                    id: pillDot
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 8; height: 8; radius: 4
+                    color: Theme.accent
+                    visible: notifications.count > 0
+                    SequentialAnimation {
+                        id: blink
+                        loops: 3
+                        NumberAnimation { target: pillDot; property: "opacity"; to: 0.1; duration: 300 }
+                        NumberAnimation { target: pillDot; property: "opacity"; to: 1; duration: 300 }
+                    }
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: notifications.count > 0 ? notifications.count + (notifications.count === 1 ? " notification" : " notifications") : "No notifications"
+                    color: Theme.text
+                    font.family: Theme.mono
+                    font.pixelSize: 12
+                }
+            }
+        }
+        Connections {
+            target: notifications
+            function onCountChanged() {
+                if (notifications.count > root.lastCount) blink.restart();
+                root.lastCount = notifications.count;
+            }
+        }
+    }
 
     property date now: new Date()
     Timer { interval: 1000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.now = new Date() }
@@ -164,9 +215,7 @@ PlasmoidItem {
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 6 }
             implicitHeight: col.implicitHeight + 28
             radius: Theme.radius
-            color: Theme.card
-            border.width: 1
-            border.color: Theme.line2
+            color: "transparent"      // the popup dialog already draws the background
 
             ColumnLayout {
                 id: col

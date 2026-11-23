@@ -175,7 +175,7 @@ PlasmoidItem {
     }
 }
 '''),
-"battery": ("Duman Battery", "Battery level with yellow segments", 162, 162, HEAD + r'''
+"battery": ("Duman Battery", "Battery level with yellow segments", 176, 176, HEAD + r'''
 PlasmoidItem {
     id: root
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -196,8 +196,8 @@ PlasmoidItem {
         id: c
         variant: "black"
         launch: "systemsettings kcm_powerdevilprofilesconfig"
-        Layout.preferredWidth: 162
-        Layout.preferredHeight: 162
+        Layout.preferredWidth: 176
+        Layout.preferredHeight: 176
         ColumnLayout {
             anchors.fill: parent
             spacing: 0
@@ -226,7 +226,7 @@ PlasmoidItem {
     }
 }
 '''),
-"weather": ("Duman Weather", "Current weather in Istanbul (wttr.in)", 162, 162, HEAD + r'''
+"weather": ("Duman Weather", "Current weather in Istanbul (wttr.in)", 176, 176, HEAD + r'''
 PlasmoidItem {
     id: root
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -243,8 +243,8 @@ PlasmoidItem {
     fullRepresentation: Card {
         id: c
         launch: "gtk-launch org.kde.kweather"
-        Layout.preferredWidth: 162
-        Layout.preferredHeight: 162
+        Layout.preferredWidth: 176
+        Layout.preferredHeight: 176
         ColumnLayout {
             anchors.fill: parent
             spacing: 0
@@ -269,7 +269,7 @@ PlasmoidItem {
     }
 }
 '''.replace("WEATHER_URL", WEATHER_URL)),
-"system": ("Duman System", "CPU and memory as dot rows, temperature", 324, 162, HEAD + r'''import org.kde.ksysguard.sensors as Sensors
+"system": ("Duman System", "CPU and memory as dot rows, temperature", 352, 176, HEAD + r'''import org.kde.ksysguard.sensors as Sensors
 
 PlasmoidItem {
     id: root
@@ -288,8 +288,8 @@ PlasmoidItem {
     fullRepresentation: Card {
         id: c
         launch: "plasma-systemmonitor"
-        Layout.preferredWidth: 324
-        Layout.preferredHeight: 162
+        Layout.preferredWidth: 352
+        Layout.preferredHeight: 176
         ColumnLayout {
             anchors.fill: parent
             spacing: 6
@@ -315,7 +315,7 @@ PlasmoidItem {
     }
 }
 '''),
-"nowplaying": ("Duman Now Playing", "Current song on a spinning record, Glyph strip while playing", 324, 162, HEAD + r'''import org.kde.plasma.private.mpris as Mpris
+"nowplaying": ("Duman Now Playing", "Current song on a spinning record, Glyph strip while playing", 352, 176, HEAD + r'''import org.kde.plasma.private.mpris as Mpris
 
 PlasmoidItem {
     id: root
@@ -342,8 +342,8 @@ PlasmoidItem {
         glyph: true
         glyphActive: root.playing
         action: () => root.player && root.player.canRaise ? root.player.Raise() : c.run("gtk-launch com.spotify.Client")
-        Layout.preferredWidth: 324
-        Layout.preferredHeight: 162
+        Layout.preferredWidth: 352
+        Layout.preferredHeight: 176
         RowLayout {
             anchors.fill: parent
             spacing: 14

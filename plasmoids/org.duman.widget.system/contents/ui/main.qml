@@ -24,8 +24,8 @@ PlasmoidItem {
     fullRepresentation: Card {
         id: c
         launch: "plasma-systemmonitor"
-        Layout.preferredWidth: 324
-        Layout.preferredHeight: 162
+        Layout.preferredWidth: 352
+        Layout.preferredHeight: 176
         ColumnLayout {
             anchors.fill: parent
             spacing: 6

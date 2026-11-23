@@ -22,8 +22,8 @@ PlasmoidItem {
     fullRepresentation: Card {
         id: c
         launch: "gtk-launch org.kde.kweather"
-        Layout.preferredWidth: 162
-        Layout.preferredHeight: 162
+        Layout.preferredWidth: 176
+        Layout.preferredHeight: 176
         ColumnLayout {
             anchors.fill: parent
             spacing: 0
