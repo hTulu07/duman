@@ -6,7 +6,7 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Current weather in Istanbul (wttr.in)",
+        "Description": "Current weather (wttr.in; city from ~/.config/duman.conf)",
         "Icon": "preferences-desktop",
         "Id": "org.duman.widget.weather",
         "License": "MIT",

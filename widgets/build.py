@@ -6,7 +6,13 @@ Doto dot-matrix numbers, red + yellow accents. Strings are English."""
 import json, os, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 PL = os.path.join(HERE, "..", "plasmoids")
-WEATHER_URL = os.environ.get("DUMAN_WEATHER_URL", "https://wttr.in/?format=j1")
+
+# The Weather card reads `city=` from ~/.config/duman.conf at run time (no city → wttr.in guesses by IP).
+# DUMAN_WEATHER_URL (build time) replaces the whole fetch, e.g. to test the offline state.
+WEATHER_CMD = ("c=$(sed -n 's/^city=//p' \\\"$HOME/.config/duman.conf\\\" 2>/dev/null | head -1); echo \\\"$c\\\"; "
+               "curl -s --max-time 15 \\\"https://wttr.in/$(echo \\\"$c\\\" | tr ' ' '+')?format=j1\\\"")
+if os.environ.get("DUMAN_WEATHER_URL"):
+    WEATHER_CMD = "echo; curl -s --max-time 15 '" + os.environ["DUMAN_WEATHER_URL"] + "'"
 REMOVED = ("calendar", "pomodoro")
 
 CARD = r'''// Shared Duman card: light or black square, optional Glyph strip, click → launch / action.
@@ -226,18 +232,26 @@ PlasmoidItem {
     }
 }
 '''),
-"weather": ("Duman Weather", "Current weather in Istanbul (wttr.in)", 176, 176, HEAD + r'''
+"weather": ("Duman Weather", "Current weather (wttr.in; city from ~/.config/duman.conf)", 176, 176, HEAD + r'''
 PlasmoidItem {
     id: root
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
     property var cur: null        // last good reading is kept when a fetch fails
+    property string area: ""
     P5Support.DataSource {
         engine: "executable"
         interval: 15 * 60 * 1000
-        connectedSources: ["curl -s --max-time 15 'WEATHER_URL'"]
+        connectedSources: ["WEATHER_CMD"]
         onNewData: (source, data) => {
-            try { const j = JSON.parse(data.stdout); if (j.current_condition) root.cur = j.current_condition[0]; } catch (e) {}
+            try {
+                const out = data.stdout || "";
+                const nl = out.indexOf("\n");
+                const city = out.slice(0, nl).trim();
+                const j = JSON.parse(out.slice(nl + 1));
+                if (j.current_condition) root.cur = j.current_condition[0];
+                root.area = city || (j.nearest_area ? j.nearest_area[0].areaName[0].value : "");
+            } catch (e) {}
         }
     }
     fullRepresentation: Card {
@@ -248,7 +262,7 @@ PlasmoidItem {
         ColumnLayout {
             anchors.fill: parent
             spacing: 0
-            Label { text: "Istanbul" }
+            Label { text: root.area || "Weather" }
             Text {
                 text: root.cur ? root.cur.temp_C + "°" : "--°"
                 color: c.text
@@ -268,7 +282,7 @@ PlasmoidItem {
         }
     }
 }
-'''.replace("WEATHER_URL", WEATHER_URL)),
+'''.replace("WEATHER_CMD", WEATHER_CMD)),
 "system": ("Duman System", "CPU and memory as dot rows, temperature", 352, 176, HEAD + r'''import org.kde.ksysguard.sensors as Sensors
 
 PlasmoidItem {

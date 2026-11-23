@@ -85,7 +85,7 @@ Terminaldeki yeşil, mavi ve benzeri renkler bunlarla uyumlu olacak şekilde se�
   - Ortada solda büyük noktalı saat ve tarih (widget olarak, duvar kağıdına gömülü değil).
   - Sağ üstte 2 sütunlu kart ızgarası:
     - Battery: siyah kart, sarı dilimler
-    - Weather: açık kart, Istanbul, tıklayınca KWeather açılır
+    - Weather: açık kart, şehir `~/.config/duman.conf` dosyasından, tıklayınca KWeather açılır
     - System: geniş açık kart. Satırda 20 noktalık CPU göstergesi, altında CPU/RAM/sıcaklık
     - Now Playing: geniş siyah kart, plak görünümü
   - Kartlar tıklanabilir, Mac'teki gibi ilgili uygulamayı açar.
