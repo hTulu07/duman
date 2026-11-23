@@ -1,4 +1,4 @@
-// Duman splash: near-black screen, dot-matrix "DUMAN" and a row of dots that light up red per stage.
+// Duman splash: near-black screen, dot-matrix "TULU" and a row of dots that light up red per stage.
 import QtQuick
 
 Rectangle {
@@ -17,7 +17,7 @@ Rectangle {
             id: mark
             anchors.centerIn: parent
             anchors.verticalCenterOffset: -24
-            text: "DUMAN"
+            text: "TULU"
             color: "#eeeeec"
             font.family: "Doto"
             font.weight: Font.Black

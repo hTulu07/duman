@@ -73,7 +73,7 @@ def plymouth():
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(os.path.join(MAC, "plymouth", "fedora-mac"), out)
     os.remove(os.path.join(out, "fedora-mac.plymouth"))
-    # watermark: dot-matrix "DUMAN" (Doto Black) like the KDE splash
+    # watermark: dot-matrix "TULU" (Doto Black) like the KDE splash
     font = ImageFont.truetype(os.path.join(FONTS, "Doto.ttf"), 64)
     try:
         font.set_variation_by_name("Black")
@@ -81,12 +81,12 @@ def plymouth():
         pass
     w = Image.new("RGBA", (420, 100), (0, 0, 0, 0))
     d = ImageDraw.Draw(w)
-    d.text((210, 50), "DUMAN", font=font, fill=rgba("text"), anchor="mm")
+    d.text((210, 50), "TULU", font=font, fill=rgba("text"), anchor="mm")
     w.save(os.path.join(out, "watermark.png"))
     conf = open(os.path.join(MAC, "plymouth", "fedora-mac", "fedora-mac.plymouth")).read()
     hx = lambda n: "0x" + P[n][1:]
     conf = conf.replace("Name=Fedora Mac", "Name=Duman")
-    conf = re.sub(r"Description=.*", "Description=Near-black screen, dot-matrix DUMAN and a thin red progress line (matches the KDE splash)", conf)
+    conf = re.sub(r"Description=.*", "Description=Near-black screen, dot-matrix TULU and a thin red progress line (matches the KDE splash)", conf)
     conf = conf.replace("Font=Inter 12", "Font=Space Grotesk 12").replace("TitleFont=Inter 24", "TitleFont=Space Grotesk 24")
     conf = conf.replace("/usr/share/plymouth/themes/fedora-mac", "/usr/share/plymouth/themes/duman")
     conf = conf.replace("BackgroundStartColor=0x000000", "BackgroundStartColor=" + hx("bg"))
