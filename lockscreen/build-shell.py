@@ -39,6 +39,61 @@ CLOCK = '''        // Duman lock clock: big dot-matrix time (red colon), English
                 font.letterSpacing: 4
                 Layout.alignment: Qt.AlignHCenter
             }
+            // Duman info chips: battery · unread notifications (count written by the bar) · current song
+            Row {
+                id: chips
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                spacing: 14
+                property int battery: -1
+                property int notes: 0
+                P5Support.DataSource {
+                    engine: "executable"
+                    interval: 30000
+                    connectedSources: ["b=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -1); [ -n \\"$b\\" ] && cat \\"$b/capacity\\" || echo -1; cat \\"$HOME/.cache/duman/notifications\\" 2>/dev/null || echo 0"]
+                    onNewData: (source, data) => {
+                        const l = (data.stdout || "").trim().split("\\n");
+                        chips.battery = parseInt(l[0]); chips.notes = parseInt(l[1]) || 0;
+                    }
+                }
+                Mpris.Mpris2Model { id: lockMpris }
+                readonly property var player: lockMpris.currentPlayer
+                component Chip: Rectangle {
+                    default property alias content: inner.data
+                    height: 34; radius: 17
+                    width: inner.implicitWidth + 28
+                    color: "#cc000000"
+                    border.width: 1; border.color: "#1fffffff"
+                    Row { id: inner; anchors.centerIn: parent; spacing: 10 }
+                }
+                Chip {
+                    visible: chips.battery >= 0
+                    Row {
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 3
+                        Repeater {
+                            model: 5
+                            Rectangle { required property int index; width: 14; height: 10; radius: 3; color: chips.battery > index * 20 ? "#ffc300" : "#333333" }
+                        }
+                    }
+                    PlasmaComponents3.Label { text: chips.battery; color: "#eeeeec"; font.family: "Space Mono"; font.pixelSize: 12 }
+                }
+                Chip {
+                    visible: chips.notes > 0
+                    Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 8; height: 8; radius: 4; color: "#d71921" }
+                    PlasmaComponents3.Label { text: chips.notes + (chips.notes === 1 ? " notification" : " notifications"); color: "#eeeeec"; font.family: "Space Mono"; font.pixelSize: 12 }
+                }
+                Chip {
+                    visible: !!chips.player && !!chips.player.track
+                    Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 20; height: 20; radius: 10; color: "#222222"
+                        Rectangle { anchors.centerIn: parent; width: 8; height: 8; radius: 4; color: "#d71921" } }
+                    PlasmaComponents3.Label {
+                        text: chips.player ? chips.player.track + (chips.player.artist ? " · " + chips.player.artist : "") : ""
+                        color: "#eeeeec"; font.family: "Space Mono"; font.pixelSize: 12
+                        width: Math.min(implicitWidth, 320); elide: Text.ElideRight
+                    }
+                }
+            }
         }
 
 '''
@@ -47,6 +102,9 @@ def patch(s):
     a = s.index('        Clock {\n            id: clock')
     b = s.index('        ListModel {\n            id: users')
     s = s[:a] + CLOCK + s[b:]
+    s = s.replace("import org.kde.breeze.components\n",
+                  "import org.kde.breeze.components\nimport org.kde.plasma.plasma5support as P5Support\n"
+                  "import org.kde.plasma.private.mpris as Mpris\n", 1)
     reps = [
         ('            height: lockScreenRoot.height + Kirigami.Units.gridUnit * 3\n            focus: true',
          '            y: lockScreenRoot.height * 0.26\n            height: lockScreenRoot.height + Kirigami.Units.gridUnit * 3\n            focus: true'),
