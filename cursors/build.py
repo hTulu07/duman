@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the Duman-Cursors Xcursor theme: white shapes with a thin black outline, red animated dots for busy.
+"""Builds the Duman-Cursors Xcursor theme (option B): black shapes with a thin white outline, a red dot on the
+arrow tip, red animated dots for busy.
 
 Each shape is a 32x32 SVG rendered with QtSvg at 24/32/48/64 px and written straight to the Xcursor format
 (no xcursorgen needed). Names not covered here fall back to breeze_cursors through Inherits."""
@@ -13,13 +14,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "Duman-Cursors")
 SIZES = (24, 32, 48, 64)
 RED = "#d71921"
-O = 'stroke="#000" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"'
-ARROW = f'<path d="M6 3 L6 25 L12 19 L16 28 L19 26.5 L15 17.9 L23.5 17.5 Z" fill="#fff" {O}/>'
+O = 'stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
+INK = "#111"
+ARROW = (f'<path d="M6 3 L6 25 L12 19 L16 28 L19 26.5 L15 17.9 L23.5 17.5 Z" fill="{INK}" {O}/>'
+         f'<circle cx="6.4" cy="3.6" r="1.7" fill="{RED}"/>')
 
 
 def lines(d):           # white line with a black outline underneath
-    return (f'<path d="{d}" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<path d="{d}" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>')
+    return (f'<path d="{d}" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
 def spinner(cx, cy, r, dot, frame, frames=12):
@@ -35,7 +38,7 @@ def spinner(cx, cy, r, dot, frame, frames=12):
 SHAPES = {   # name: (svg body or callable(frame), hotspot in 32-px units, frames)
     "default": (ARROW, (6, 3), 1),
     "pointer": ('<path d="M12 14V6a2 2 0 0 1 4 0v7l1-1a2 2 0 0 1 3 1l1-.5a2 2 0 0 1 3 1.5v6a7 7 0 0 1-7 7h-1'
-                f'a7 7 0 0 1-5.5-2.7L7 18a2 2 0 0 1 3-2.5z" fill="#fff" {O}/>', (14, 4), 1),
+                f'a7 7 0 0 1-5.5-2.7L7 18a2 2 0 0 1 3-2.5z" fill="{INK}" {O}/>', (14, 4), 1),
     "text": (lines("M12 6h8M12 26h8M16 6v20"), (16, 16), 1),
     "ew": (lines("M5 16h22M5 16l4-4M5 16l4 4M27 16l-4-4M27 16l-4 4"), (16, 16), 1),
     "ns": (lines("M16 5v22M16 5l-4 4M16 5l4 4M16 27l-4-4M16 27l4-4"), (16, 16), 1),
@@ -44,13 +47,13 @@ SHAPES = {   # name: (svg body or callable(frame), hotspot in 32-px units, frame
     "move": (lines("M16 4v24M4 16h24M16 4l-3 3M16 4l3 3M16 28l-3-3M16 28l3-3M4 16l3-3M4 16l3 3M28 16l-3-3M28 16l-3 3"),
              (16, 16), 1),
     "crosshair": (lines("M16 4v9M16 19v9M4 16h9M19 16h9") + f'<circle cx="16" cy="16" r="1.6" fill="{RED}"/>', (16, 16), 1),
-    "not-allowed": (f'<circle cx="16" cy="16" r="10" fill="none" stroke="#000" stroke-width="5"/>'
+    "not-allowed": (f'<circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-width="5"/>'
                     f'<circle cx="16" cy="16" r="10" fill="none" stroke="{RED}" stroke-width="2.6"/>'
-                    f'<path d="M9 9l14 14" stroke="#000" stroke-width="5"/><path d="M9 9l14 14" stroke="{RED}" stroke-width="2.6"/>',
+                    f'<path d="M9 9l14 14" stroke="#fff" stroke-width="5"/><path d="M9 9l14 14" stroke="{RED}" stroke-width="2.6"/>',
                     (16, 16), 1),
-    "help": (ARROW + f'<circle cx="25" cy="25" r="5.5" fill="#fff" {O}/>'
-             '<path d="M23.3 23.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.5-.7 1" fill="none" stroke="#000" stroke-width="1.2" '
-             'stroke-linecap="round"/><circle cx="25" cy="28" r=".7" fill="#000"/>', (6, 3), 1),
+    "help": (ARROW + f'<circle cx="25" cy="25" r="5.5" fill="{INK}" {O}/>'
+             '<path d="M23.3 23.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.5-.7 1" fill="none" stroke="#fff" stroke-width="1.2" '
+             'stroke-linecap="round"/><circle cx="25" cy="28" r=".7" fill="#fff"/>', (6, 3), 1),
     "wait": (lambda f: spinner(16, 16, 9, 2.4, f), (16, 16), 12),
     "progress": (lambda f: ARROW + spinner(25, 25, 4.6, 1.5, f), (6, 3), 12),
 }
@@ -115,7 +118,7 @@ def build():
             if alias != name:
                 os.symlink(name, os.path.join(OUT, "cursors", alias))
     with open(os.path.join(OUT, "index.theme"), "w") as fh:
-        fh.write("[Icon Theme]\nName=Duman-Cursors\nComment=Duman: white outline cursors, red busy dots\n"
+        fh.write("[Icon Theme]\nName=Duman-Cursors\nComment=Duman: black cursors with a white outline and a red tip\n"
                  "Inherits=breeze_cursors\n")
     return OUT
 

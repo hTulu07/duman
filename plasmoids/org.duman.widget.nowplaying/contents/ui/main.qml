@@ -16,6 +16,25 @@ PlasmoidItem {
     readonly property bool hasTrack: !!player && player.track !== ""
     readonly property bool playing: !!player && player.playbackStatus === Mpris.PlaybackStatus.Playing
 
+    // The automatic choice can land on a player without metadata (a browser tab). Then switch to one that has a
+    // track, preferring one that is playing.
+    Instantiator {
+        id: players
+        model: mpris
+        delegate: QtObject { required property int index; required property var container }
+    }
+    function pickPlayer() {
+        if (root.hasTrack) return;
+        let best = -1;
+        for (let i = 0; i < players.count; ++i) {
+            const c = players.objectAt(i) ? players.objectAt(i).container : null;
+            if (!c || !c.track) continue;
+            if (best < 0 || c.playbackStatus === Mpris.PlaybackStatus.Playing) best = i;
+        }
+        if (best >= 0) mpris.currentIndex = best;
+    }
+    Timer { interval: 2000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.pickPlayer() }
+
     component Btn: Kirigami.Icon {
         id: b
         property var onTap
@@ -63,7 +82,7 @@ PlasmoidItem {
                 Label { text: "Now playing"; onLight: false }
                 Item { Layout.preferredHeight: 4 }
                 Text {
-                    text: root.hasTrack ? root.player.track : "No music"
+                    text: root.hasTrack ? root.player.track : root.player ? root.player.identity : "No music"
                     color: c.text
                     font.family: Theme.sans
                     font.pixelSize: 15
@@ -72,7 +91,7 @@ PlasmoidItem {
                     Layout.fillWidth: true
                 }
                 Text {
-                    text: root.hasTrack ? root.player.artist : "Click to open Spotify"
+                    text: root.hasTrack ? root.player.artist : root.player ? "No track info" : "Click to open Spotify"
                     color: c.subtext
                     font.family: Theme.sans
                     font.pixelSize: 12
