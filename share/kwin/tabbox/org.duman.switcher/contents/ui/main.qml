@@ -34,9 +34,12 @@ KWin.TabBoxSwitcher {
         mainItem: Rectangle {
             id: card
             readonly property int cell: 96
-            readonly property int perRow: Math.max(1, Math.floor(tabBox.screenGeometry.width * 0.85 / cell))
-            width: Math.max(cell * 3, Math.min(list.count, perRow) * cell) + 48
-            height: Math.ceil(Math.max(1, list.count) / perRow) * 120 + 44
+            // screenGeometry can still be 0x0 when the card is first sized, so the row length is capped by a
+            // constant (12 x 96 px fits a 1280 px screen) instead of being derived from the screen width
+            readonly property int perRow: 12
+            readonly property int n: Math.max(1, list.count)
+            width: Math.min(n, perRow) * cell + 48
+            height: Math.ceil(n / perRow) * 120 + 44
             radius: 28
             color: "#e6000000"
             border.width: 1
