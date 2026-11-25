@@ -21,7 +21,8 @@ p.floating = true;
 p.hiding = "none";
 p.screen = 0;
 
-p.addWidget("org.duman.menu");
+var menu = p.addWidget("org.duman.menu");
+menu.globalShortcut = "Alt+F1";       // Super opens the launcher with this shortcut (metadata also declares launchermenu)
 var tasks = p.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", []);              // no pinned apps: the drawer starts things, the bar shows what runs

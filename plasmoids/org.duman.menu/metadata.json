@@ -1,6 +1,10 @@
 {
     "KPlugin": {
-        "Authors": [{ "Name": "Hüseyin Tülü" }],
+        "Authors": [
+            {
+                "Name": "Hüseyin Tülü"
+            }
+        ],
         "Category": "Application Launchers",
         "Description": "Compact app launcher for the Duman strip",
         "Icon": "start-here-symbolic",
@@ -10,5 +14,8 @@
         "Version": "1.0"
     },
     "KPackageStructure": "Plasma/Applet",
-    "X-Plasma-API-Minimum-Version": "6.0"
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
 }
