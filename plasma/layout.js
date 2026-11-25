@@ -35,7 +35,8 @@ p.addWidget("org.duman.island");
 var tray = p.addWidget("org.kde.plasma.systemtray");
 tray.currentConfigGroup = ["General"];
 tray.writeConfig("extraItems", ["org.kde.plasma.notifications"]);
-tray.writeConfig("hiddenItems", ["org.kde.plasma.notifications"]);
+// app tray icons go behind the arrow too (ids from StatusNotifierItem.Id; apps with random ids, e.g. WARP, stay visible)
+tray.writeConfig("hiddenItems", ["org.kde.plasma.notifications","Xwayland Video Bridge","Pengulink","Discover Notifier_org.kde.DiscoverNotifier","Claude_status_icon_1","Penguchat","org.telegram.desktop","TelegramDesktop","steam","chrome_status_icon_1","spotify"]);
 p.addWidget("org.duman.control");
 p.addWidget("org.duman.clock");
 print("panel " + p.id + " tray " + tray.id);
