@@ -138,6 +138,37 @@ def tasks_svg():
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{x}" height="12">' + "".join(parts) + "</svg>")
 
 
+def panel_svg():
+    """widgets/panel-background.svg: the floating bar is one black pill (radius = half the 52 px height)
+    with a 1 px light edge; hint margins keep the applets inside the rounded ends."""
+    r, n = 26, 4
+    fill, edge = P["black"], "#2a2a2a"
+    parts, x = [], 0
+
+    def g(gid, w, h, body):
+        nonlocal x
+        parts.append(f'<g id="{gid}" transform="translate({x},0)"><rect width="{w}" height="{h}" fill="none"/>{body}</g>')
+        x += w + 4
+    # corners: a filled quarter disc plus the edge as an open arc (no straight lines inside the pill)
+    q = r - .5
+    corners = {
+        "topleft": (f"M{r},0 A{r},{r} 0 0 0 0,{r} L{r},{r} Z", f"M{r},.5 A{q},{q} 0 0 0 .5,{r}"),
+        "topright": (f"M0,0 A{r},{r} 0 0 1 {r},{r} L0,{r} Z", f"M0,.5 A{q},{q} 0 0 1 {q},{r}"),
+        "bottomleft": (f"M0,0 A{r},{r} 0 0 0 {r},{r} L{r},0 Z", f"M.5,0 A{q},{q} 0 0 0 {r},{q}"),
+        "bottomright": (f"M{r},0 A{r},{r} 0 0 1 0,{r} L0,0 Z", f"M{q},0 A{q},{q} 0 0 1 0,{q}"),
+    }
+    for k, (fill_d, edge_d) in corners.items():
+        g(k, r, r, f'<path d="{fill_d}" fill="{fill}"/><path d="{edge_d}" fill="none" stroke="{edge}" stroke-width="1"/>')
+    g("top", n, r, f'<rect width="{n}" height="{r}" fill="{fill}"/><rect width="{n}" height="1" fill="{edge}"/>')
+    g("bottom", n, r, f'<rect width="{n}" height="{r}" fill="{fill}"/><rect y="{r - 1}" width="{n}" height="1" fill="{edge}"/>')
+    g("left", r, n, f'<rect width="{r}" height="{n}" fill="{fill}"/><rect width="1" height="{n}" fill="{edge}"/>')
+    g("right", r, n, f'<rect width="{r}" height="{n}" fill="{fill}"/><rect x="{r - 1}" width="1" height="{n}" fill="{edge}"/>')
+    g("center", n, n, f'<rect width="{n}" height="{n}" fill="{fill}"/>')
+    for k, (w, h) in {"left": (8, 1), "right": (8, 1), "top": (1, 4), "bottom": (1, 4)}.items():
+        g(f"hint-{k}-margin", w, h, "")
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{x}" height="{r}">' + "".join(parts) + "</svg>"
+
+
 def desktoptheme():
     """Breeze SVGs (inherited from 'default') painted with the Duman colors."""
     shutil.rmtree(DTH, ignore_errors=True)
@@ -150,6 +181,8 @@ def desktoptheme():
     os.makedirs(os.path.join(DTH, "widgets"), exist_ok=True)
     with open(os.path.join(DTH, "widgets", "tasks.svg"), "w") as f:
         f.write(tasks_svg())
+    with open(os.path.join(DTH, "widgets", "panel-background.svg"), "w") as f:
+        f.write(panel_svg())
     open(os.path.join(DTH, "plasmarc"), "w").write("[ContrastEffect]\nenabled=true\ncontrast=0.3\nintensity=1.4\nsaturation=1.2\n\n"
                                                    "[AdaptiveTransparency]\nenabled=true\n")
 

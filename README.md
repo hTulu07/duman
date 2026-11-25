@@ -3,7 +3,9 @@
 A Nothing-inspired KDE Plasma 6 desktop for Fedora: black dot-grid wallpaper with a dot-matrix ring, mixed light and
 black square cards, red `#d71921` with yellow `#ffc300`, dot-matrix numbers (Doto), Space Grotesk and Space Mono.
 
-- **Bar** at the bottom, full width: round menu button with a red dot, apps, tray, a notifications pill that opens
+- **Bar**: one floating black pill at the bottom — a red dot that opens the app drawer (search + every app as a
+  round line-icon plate), the open apps only, an island that shows the timer / a new notification / the current
+  song, tray, a notifications pill that opens
   the control popup (Wi-Fi, Bluetooth, Do not disturb, Night light, power mode, volume/brightness, sound output,
   notifications, lock/power) and a dot-matrix clock.
 - **Desktop**: big dot clock, and Battery · Weather · System · Now Playing cards. Now Playing has a red Glyph strip

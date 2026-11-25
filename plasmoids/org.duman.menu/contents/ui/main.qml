@@ -1,4 +1,4 @@
-// Duman Menu — black round button with a red dot on the bar; opens a compact launcher: search, all apps, session buttons.
+// Duman Menu — black round button with a red dot; opens the app drawer: search, every app as a plate grid, session buttons.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -64,10 +64,10 @@ PlasmoidItem {
 
     fullRepresentation: PlasmaExtras.Representation {
         id: popup
-        Layout.preferredWidth: 380
-        Layout.preferredHeight: 480
-        Layout.minimumWidth: 380
-        Layout.minimumHeight: 480
+        Layout.preferredWidth: 492
+        Layout.preferredHeight: 540
+        Layout.minimumWidth: 492
+        Layout.minimumHeight: 540
         collapseMarginsHint: true
 
         readonly property bool searching: search.text.length > 0
@@ -86,7 +86,7 @@ PlasmoidItem {
             }
         }
 
-        Rectangle { anchors.fill: parent; color: Theme.bg; radius: Theme.radius }
+        Rectangle { anchors.fill: parent; color: Theme.black; radius: 24; border.width: 1; border.color: "#1fffffff" }
 
         ColumnLayout {
             anchors.fill: parent
@@ -96,10 +96,10 @@ PlasmoidItem {
             Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 36
-                radius: Theme.radius
-                color: Theme.surface
+                radius: 18
+                color: "#151515"
                 border.width: 1
-                border.color: search.activeFocus ? Theme.accent : Theme.line2
+                border.color: search.activeFocus ? Theme.accent : "transparent"
                 RowLayout {
                     anchors.fill: parent
                     anchors.leftMargin: 10; anchors.rightMargin: 10
@@ -116,64 +116,74 @@ PlasmoidItem {
                         font.pixelSize: 13
                         onTextChanged: { runner.query = text; list.currentIndex = 0; }
                         Keys.onEscapePressed: root.expanded = false
-                        Keys.onDownPressed: list.incrementCurrentIndex()
-                        Keys.onUpPressed: list.decrementCurrentIndex()
+                        Keys.onDownPressed: list.moveCurrentIndexDown()
+                        Keys.onUpPressed: list.moveCurrentIndexUp()
+                        Keys.onTabPressed: list.moveCurrentIndexRight()
                         Keys.onReturnPressed: popup.launch(list.currentIndex)
                         Keys.onEnterPressed: popup.launch(list.currentIndex)
                     }
                 }
             }
 
-            ListView {
+            // drawer: every app as a round line-icon plate with its name, 5 per row
+            GridView {
                 id: list
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
                 model: popup.model
+                cellWidth: Math.floor(width / 5)
+                cellHeight: 96
                 highlightMoveDuration: 0
+                keyNavigationWraps: true
                 boundsBehavior: Flickable.StopAtBounds
                 QQC2.ScrollBar.vertical: QQC2.ScrollBar { }
-                delegate: Rectangle {
-                    id: row
+                delegate: Item {
+                    id: cell
                     required property int index
                     required property var model
-                    width: ListView.view.width
-                    height: 36
-                    radius: Theme.radius
-                    color: ListView.isCurrentItem ? Theme.raised : (m.containsMouse ? Qt.alpha(Theme.raised, 0.6) : "transparent")
+                    readonly property bool current: GridView.isCurrentItem
+                    width: list.cellWidth
+                    height: list.cellHeight
                     MouseArea {
                         id: m
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: popup.launch(row.index)
-                        onContainsMouseChanged: if (containsMouse) list.currentIndex = row.index
+                        onClicked: popup.launch(cell.index)
+                        onContainsMouseChanged: if (containsMouse) list.currentIndex = cell.index
                     }
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 8; anchors.rightMargin: 8
-                        spacing: 10
-                        Kirigami.Icon { Layout.preferredWidth: 22; Layout.preferredHeight: 22; source: row.model.decoration }
-                        Text {
-                            Layout.fillWidth: true
-                            text: row.model.display
-                            color: row.ListView.isCurrentItem ? Theme.text : Qt.alpha(Theme.text, 0.85)
-                            font.family: Theme.sans
-                            font.pixelSize: 13
-                            elide: Text.ElideRight
-                        }
-                        Kirigami.Icon {
-                            visible: row.ListView.isCurrentItem
-                            Layout.preferredWidth: 12; Layout.preferredHeight: 12
-                            source: "keyboard-enter-symbolic"; isMask: true; color: Theme.accent
-                        }
+                    Rectangle {
+                        id: ring
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        y: 6
+                        width: 58; height: 58; radius: 29
+                        color: "transparent"
+                        border.width: 2
+                        border.color: cell.current ? Theme.accent : "transparent"
+                    }
+                    Kirigami.Icon {
+                        anchors.centerIn: ring
+                        width: 50; height: 50
+                        source: cell.model.decoration
+                    }
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        y: 70
+                        width: parent.width - 8
+                        horizontalAlignment: Text.AlignHCenter
+                        text: cell.model.display
+                        color: cell.current ? Theme.text : Theme.dim
+                        font.family: Theme.mono
+                        font.pixelSize: 10
+                        elide: Text.ElideRight
                     }
                 }
                 Text {
                     anchors.centerIn: parent
                     visible: list.count === 0 && popup.searching && !runner.querying
                     text: "No results"
-                    color: Theme.dim; font.family: Theme.sans; font.pixelSize: 12
+                    color: Theme.dim; font.family: Theme.mono; font.pixelSize: 12
                 }
             }
 

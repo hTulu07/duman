@@ -1,4 +1,4 @@
-// Duman Control — a pill on the bar ("● 2 notifications"); click opens the control card: clock, status,
+// Duman Control — a small pill on the bar ("● 2", red dot when there are notifications); click opens the control card: clock, status,
 // quick toggles, sliders, sound output switching, notifications and session buttons.
 import QtQuick
 import QtQuick.Layouts
@@ -47,8 +47,7 @@ PlasmoidItem {
                     id: pillDot
                     anchors.verticalCenter: parent.verticalCenter
                     width: 8; height: 8; radius: 4
-                    color: Theme.accent
-                    visible: notifications.count > 0
+                    color: notifications.count > 0 ? Theme.accent : Theme.muted
                     SequentialAnimation {
                         id: blink
                         loops: 3
@@ -58,7 +57,7 @@ PlasmoidItem {
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: notifications.count > 0 ? notifications.count + (notifications.count === 1 ? " notification" : " notifications") : "No notifications"
+                    text: String(notifications.count)
                     color: Theme.text
                     font.family: Theme.mono
                     font.pixelSize: 12

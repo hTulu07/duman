@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Hüseyin Tülü" }],
+        "Category": "Multimedia",
+        "Description": "The changing part of the Duman bar: timer, a new notification or the current song",
+        "Icon": "media-playback-start",
+        "Id": "org.duman.island",
+        "License": "MIT",
+        "Name": "Duman Island",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

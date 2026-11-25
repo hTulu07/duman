@@ -466,7 +466,15 @@ PlasmoidItem {
     P5Support.DataSource { id: sh; engine: "executable"; onNewData: (s) => disconnectSource(s) }
 
     property int timerLeft: 25 * 60
-    onChosenChanged: if (chosen === "timer") timerLeft = 25 * 60
+    // the bar's island shows the countdown too: it reads the end time from ~/.cache/duman/timer
+    onChosenChanged: {
+        if (chosen === "timer") {
+            timerLeft = 25 * 60;
+            sh.connectSource("mkdir -p \"$HOME/.cache/duman\" && echo " + (Date.now() + timerLeft * 1000) + " > \"$HOME/.cache/duman/timer\"");
+        } else {
+            sh.connectSource("rm -f \"$HOME/.cache/duman/timer\"");
+        }
+    }
     Timer {
         interval: 1000; repeat: true
         running: root.chosen === "timer" && root.timerLeft > 0
