@@ -1,6 +1,6 @@
 [Plymouth Theme]
 Name=Duman
-Description=Near-black screen, dot-matrix TULU and a thin red progress line (matches the KDE splash)
+Description=Near-black screen, TULU lit dot by dot as the system boots
 ModuleName=two-step
 
 [two-step]
@@ -12,7 +12,7 @@ DialogVerticalAlignment=.70
 TitleHorizontalAlignment=.5
 TitleVerticalAlignment=.30
 HorizontalAlignment=.5
-VerticalAlignment=.80
+VerticalAlignment=.467
 WatermarkHorizontalAlignment=.5
 WatermarkVerticalAlignment=.467
 Transition=none
@@ -28,8 +28,8 @@ ProgressBarVerticalAlignment=.585
 MessageBelowAnimation=true
 
 [boot-up]
-UseAnimation=false
-UseProgressBar=true
+UseAnimation=true
+UseProgressBar=false
 UseEndAnimation=false
 UseFirmwareBackground=false
 

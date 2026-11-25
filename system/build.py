@@ -68,25 +68,58 @@ def grub():
     return out
 
 
+GLYPHS_5x7 = {
+    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+}
+BOOT_WORD, BOOT_FRAMES, PITCH, DOT = "TULU", 36, 14, 5
+
+
+def boot_frames():
+    """[watermark, frame 1 .. BOOT_FRAMES]: same canvas, so the animation sits exactly on the watermark."""
+    import random
+    cols = len(BOOT_WORD) * 5 + (len(BOOT_WORD) - 1) * 2
+    w, h = cols * PITCH, 7 * PITCH + 40
+    letters = []
+    for li, ch in enumerate(BOOT_WORD):
+        for r, row in enumerate(GLYPHS_5x7[ch]):
+            for q, bit in enumerate(row):
+                if bit == "1":
+                    letters.append((li * 7 * PITCH + q * PITCH + PITCH // 2, r * PITCH + PITCH // 2))
+    order = letters[:]
+    random.Random(7).shuffle(order)
+    bar = [(w // 2 + (i - 9.5) * 12, h - 8) for i in range(20)]
+
+    def frame(k):
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        lit = set(order[:round(len(order) * k / BOOT_FRAMES)])
+        for x, y in letters:
+            d.ellipse((x - DOT, y - DOT, x + DOT, y + DOT), fill=rgba("text") if (x, y) in lit else (0x2a, 0x2a, 0x2a, 255))
+        n = round(20 * k / BOOT_FRAMES)
+        for i, (x, y) in enumerate(bar):
+            d.ellipse((x - 3, y - 3, x + 3, y + 3), fill=rgba("accent") if i < n else (0x2a, 0x2a, 0x2a, 255))
+        return im
+    return [frame(k) for k in range(BOOT_FRAMES + 1)]
+
+
 def plymouth():
     out = os.path.join(HERE, "plymouth", "duman")
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(os.path.join(MAC, "plymouth", "fedora-mac"), out)
     os.remove(os.path.join(out, "fedora-mac.plymouth"))
-    # watermark: dot-matrix "TULU" (Doto Black) like the KDE splash
-    font = ImageFont.truetype(os.path.join(FONTS, "Doto.ttf"), 64)
-    try:
-        font.set_variation_by_name("Black")
-    except Exception:
-        pass
-    w = Image.new("RGBA", (420, 100), (0, 0, 0, 0))
-    d = ImageDraw.Draw(w)
-    d.text((210, 50), "TULU", font=font, fill=rgba("text"), anchor="mm")
-    w.save(os.path.join(out, "watermark.png"))
+    # dot-matrix TULU: the watermark is every dot unlit (also what shutdown shows); animation-NNNN.png frames,
+    # played by two-step in step with boot progress, light the letter dots in random order and fill a red dot row
+    for f in os.listdir(out):
+        if f.startswith(("animation-", "throbber-")):
+            os.remove(os.path.join(out, f))
+    for i, img in enumerate(boot_frames()):
+        img.save(os.path.join(out, "watermark.png" if i == 0 else f"animation-{i:04d}.png"))
     conf = open(os.path.join(MAC, "plymouth", "fedora-mac", "fedora-mac.plymouth")).read()
     hx = lambda n: "0x" + P[n][1:]
     conf = conf.replace("Name=Fedora Mac", "Name=Duman")
-    conf = re.sub(r"Description=.*", "Description=Near-black screen, dot-matrix TULU and a thin red progress line (matches the KDE splash)", conf)
+    conf = re.sub(r"Description=.*", "Description=Near-black screen, TULU lit dot by dot as the system boots", conf)
     conf = conf.replace("Font=Inter 12", "Font=Space Grotesk 12").replace("TitleFont=Inter 24", "TitleFont=Space Grotesk 24")
     conf = conf.replace("/usr/share/plymouth/themes/fedora-mac", "/usr/share/plymouth/themes/duman")
     conf = conf.replace("BackgroundStartColor=0x000000", "BackgroundStartColor=" + hx("bg"))
@@ -94,6 +127,12 @@ def plymouth():
     conf = conf.replace("ProgressBarBackgroundColor=0x383838", "ProgressBarBackgroundColor=" + hx("line2"))
     conf = conf.replace("ProgressBarForegroundColor=0xffffff", "ProgressBarForegroundColor=" + hx("accent"))
     conf = conf.replace("ProgressBarHeight=5", "ProgressBarHeight=2").replace("ProgressBarWidth=216", "ProgressBarWidth=200")
+    # boot: the progress animation replaces the bar and sits on the watermark
+    conf = re.sub(r"(?m)^VerticalAlignment=.*$", "VerticalAlignment=.467", conf)
+    boot = conf.index("[boot-up]")
+    end = conf.index("[", boot + 1)
+    section = conf[boot:end].replace("UseAnimation=false", "UseAnimation=true").replace("UseProgressBar=true", "UseProgressBar=false")
+    conf = conf[:boot] + section + conf[end:]
     open(os.path.join(out, "duman.plymouth"), "w").write(conf)
     return out
 
