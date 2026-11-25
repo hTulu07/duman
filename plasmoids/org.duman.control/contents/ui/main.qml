@@ -26,6 +26,11 @@ PlasmoidItem {
 
     // bar pill; the dot blinks red three times when a notification arrives
     property int lastCount: 0
+    // the lock screen runs in another process and cannot see this model: it reads the count from a file
+    function publishCount() {
+        run("mkdir -p \"$HOME/.cache/duman\" && echo " + notifications.count + " > \"$HOME/.cache/duman/notifications\"");
+    }
+    Component.onCompleted: publishCount()
     compactRepresentation: MouseArea {
         id: pill
         hoverEnabled: true
@@ -69,6 +74,7 @@ PlasmoidItem {
             function onCountChanged() {
                 if (notifications.count > root.lastCount) blink.restart();
                 root.lastCount = notifications.count;
+                root.publishCount();
             }
         }
     }
@@ -203,9 +209,9 @@ PlasmoidItem {
         : sink.volume > Vol.PulseAudio.NormalVolume * 0.33 ? "audio-volume-medium-symbolic" : "audio-volume-low-symbolic"
 
     fullRepresentation: Item {
-        Layout.preferredWidth: 320
+        Layout.preferredWidth: 360
         Layout.preferredHeight: card.implicitHeight + 12
-        Layout.minimumWidth: 320
+        Layout.minimumWidth: 360
         Layout.minimumHeight: Layout.preferredHeight
         Layout.maximumHeight: Layout.preferredHeight
 
@@ -227,10 +233,9 @@ PlasmoidItem {
                     Text {
                         text: Qt.formatTime(root.now, "HH:mm")
                         color: Theme.text
-                        font.family: Theme.mono
-                        font.pixelSize: 34
-                        font.weight: Font.Medium
-                        font.letterSpacing: -1
+                        font.family: Theme.dot
+                        font.weight: Font.Black
+                        font.pixelSize: 40
                     }
                     Item { Layout.fillWidth: true }
                     Repeater {
@@ -251,18 +256,20 @@ PlasmoidItem {
                 }
                 Text {
                     Layout.topMargin: -8
-                    text: Qt.formatDate(root.now, "dddd, d MMMM") + (root.batteryPercent >= 0 ? "  ·  " + root.batteryPercent + "%" : "")
+                    text: (root.now.toLocaleDateString(Qt.locale("en_US"), "dddd · d MMMM") + (root.batteryPercent >= 0 ? "  ·  " + root.batteryPercent + "%" : "")).toUpperCase()
                     color: Theme.dim
-                    font.family: Theme.sans
-                    font.pixelSize: 12
+                    font.family: Theme.mono
+                    font.pixelSize: 10
+                    font.letterSpacing: 2
                 }
 
                 // quick toggles
                 GridLayout {
                     Layout.fillWidth: true
-                    columns: 2
-                    rowSpacing: 6
-                    columnSpacing: 6
+                    Layout.topMargin: 8
+                    columns: 4
+                    rowSpacing: 10
+                    columnSpacing: 0
                     Tile {
                         Layout.fillWidth: true
                         iconName: "network-wireless-symbolic"
@@ -284,16 +291,17 @@ PlasmoidItem {
                     Tile {
                         Layout.fillWidth: true
                         iconName: "notifications-disabled-symbolic"
-                        title: "Do not disturb"
-                        subtitle: root.dnd ? "On" : "Off"
+                        title: "Focus"
+                        subtitle: "Do not disturb · " + (root.dnd ? "on" : "off")
                         active: root.dnd
+                        alert: true
                         onClicked: root.toggleDnd()
                         onDetails: root.openKcm("kcm_notifications")
                     }
                     Tile {
                         Layout.fillWidth: true
                         iconName: "redshift-status-on"
-                        title: "Night light"
+                        title: "Night"
                         subtitle: nightLight.on ? "On" : "Off"
                         active: nightLight.on
                         onClicked: nightLight.configured ? NightLightInhibitor.toggleInhibition() : root.openKcm("kcm_nightlight")
@@ -302,7 +310,7 @@ PlasmoidItem {
                     Tile {
                         Layout.fillWidth: true
                         iconName: "speedometer"
-                        title: "Power mode"
+                        title: "Power"
                         subtitle: root.profileNames[profiles.activeProfile] || "Unavailable"
                         active: profiles.activeProfile === "performance"
                         onClicked: root.cycleProfile()
@@ -311,11 +319,27 @@ PlasmoidItem {
                     Tile {
                         Layout.fillWidth: true
                         iconName: "system-suspend-uninhibited"
-                        title: "Stay awake"
+                        title: "Awake"
                         subtitle: inhibition.isManuallyInhibited ? "On" : "Off"
                         active: inhibition.isManuallyInhibited
                         onClicked: inhibition.isManuallyInhibited ? inhibition.uninhibit() : inhibition.inhibit("Duman Control")
                         onDetails: root.openKcm("kcm_powerdevilprofilesconfig")
+                    }
+                    Tile {
+                        Layout.fillWidth: true
+                        iconName: "video-display-symbolic"
+                        title: "Screen"
+                        subtitle: "Display settings"
+                        onClicked: { root.expanded = false; root.openKcm("kcm_kscreen"); }
+                        onDetails: root.openKcm("kcm_kscreen")
+                    }
+                    Tile {
+                        Layout.fillWidth: true
+                        iconName: "configure-symbolic"
+                        title: "Settings"
+                        subtitle: "System Settings"
+                        onClicked: { root.expanded = false; root.run("systemsettings"); }
+                        onDetails: root.run("systemsettings")
                     }
                 }
 

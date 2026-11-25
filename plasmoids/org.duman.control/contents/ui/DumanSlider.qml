@@ -1,4 +1,4 @@
-// Thin slider with a clickable icon on the left and the value in mono on the right.
+// Dot-row slider (11 pills, the current one red) with a clickable icon on the left and the value on the right.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -25,16 +25,25 @@ RowLayout {
     Item {
         id: track
         Layout.fillWidth: true
-        Layout.preferredHeight: 18
+        Layout.preferredHeight: 20
         readonly property real frac: s.to > s.from ? Math.max(0, Math.min(1, (s.value - s.from) / (s.to - s.from))) : 0
-        Rectangle { anchors.verticalCenter: parent.verticalCenter; width: parent.width; height: 4; radius: 2; color: Theme.line2 }
-        Rectangle { anchors.verticalCenter: parent.verticalCenter; width: parent.width * track.frac; height: 4; radius: 2; color: Theme.accent }
-        Rectangle {
-            x: parent.width * track.frac - width / 2
+        // 11 short pills: lit ones white, the one under the value red
+        Row {
             anchors.verticalCenter: parent.verticalCenter
-            width: drag.pressed || drag.containsMouse ? 12 : 10
-            height: width; radius: width / 2
-            color: Theme.text
+            width: parent.width
+            spacing: 4
+            readonly property int n: 11
+            readonly property int lit: Math.round(track.frac * (n - 1))
+            Repeater {
+                model: 11
+                Rectangle {
+                    width: (track.width - 4 * 10) / 11
+                    height: drag.containsMouse || drag.pressed ? 12 : 10
+                    radius: height / 2
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: index === parent.lit ? Theme.accent : index < parent.lit ? Theme.text : "#262626"
+                }
+            }
         }
         MouseArea {
             id: drag

@@ -1,22 +1,52 @@
-// Quick toggle tile: icon + title + small state line. Active = amber.
+// Quick toggle: a round plate with a line icon and a label under it (Nothing quick settings).
+// Active = light plate with a dark icon; `alert` toggles (Do not disturb) turn red instead.
+// Left click toggles, right click opens the related settings page.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.components as PC3
 
-Rectangle {
+Item {
     id: tile
     property string iconName
     property string title
     property string subtitle
     property bool active: false
+    property bool alert: false
     signal clicked()
     signal details()
 
-    implicitHeight: 52
-    radius: Theme.radius
-    color: active ? Theme.accent : (mouse.containsMouse ? Qt.lighter(Theme.raised, 1.15) : Theme.raised)
-    Behavior on color { ColorAnimation { duration: 120 } }
+    implicitWidth: 76
+    implicitHeight: 84
 
+    Rectangle {
+        id: plate
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: 56; height: 56; radius: 28
+        color: tile.active ? (tile.alert ? Theme.accent : Theme.text)
+             : (mouse.containsMouse ? "#2a2a2a" : "#1d1d1d")
+        Behavior on color { ColorAnimation { duration: 120 } }
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: 22; height: 22
+            source: tile.iconName
+            isMask: true
+            color: tile.active && !tile.alert ? "#111111" : Theme.text
+        }
+    }
+    Text {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: plate.bottom
+        anchors.topMargin: 6
+        width: parent.width
+        horizontalAlignment: Text.AlignHCenter
+        text: tile.title.toUpperCase()
+        color: tile.active ? Theme.text : Theme.dim
+        font.family: Theme.mono
+        font.pixelSize: 9
+        font.letterSpacing: 0.5
+        elide: Text.ElideRight
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent
@@ -25,39 +55,5 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         onClicked: (e) => e.button === Qt.RightButton ? tile.details() : tile.clicked()
     }
-    RowLayout {
-        anchors.fill: parent
-        anchors.leftMargin: 10
-        anchors.rightMargin: 8
-        spacing: 8
-        Kirigami.Icon {
-            Layout.preferredWidth: 16
-            Layout.preferredHeight: 16
-            source: tile.iconName
-            isMask: true
-            color: tile.active ? Theme.rail : Theme.text
-        }
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 0
-            Text {
-                Layout.fillWidth: true
-                text: tile.title
-                color: tile.active ? Theme.rail : Theme.text
-                font.family: Theme.sans
-                font.pixelSize: 12
-                font.weight: Font.Medium
-                elide: Text.ElideRight
-            }
-            Text {
-                Layout.fillWidth: true
-                text: tile.subtitle
-                visible: text.length > 0
-                color: tile.active ? Qt.alpha(Theme.rail, 0.75) : Theme.dim
-                font.family: Theme.sans
-                font.pixelSize: 10
-                elide: Text.ElideRight
-            }
-        }
-    }
+    PC3.ToolTip { text: tile.subtitle; visible: mouse.containsMouse && tile.subtitle !== "" }
 }
