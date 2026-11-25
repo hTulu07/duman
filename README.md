@@ -8,15 +8,16 @@ black square cards, red `#d71921` with yellow `#ffc300`, dot-matrix numbers (Dot
   notifications, lock/power) and a dot-matrix clock.
 - **Desktop**: big dot clock, and Battery · Weather · System · Now Playing cards. Now Playing has a red Glyph strip
   that pulses while music plays; the pill's dot blinks when a notification arrives.
-- Window decoration (square frame, red close dot), Plasma theme, colour scheme, icons (every app is a white line glyph on a dark round plate — Tabler outline icons, MIT, plus a few hand-drawn; grey Papirus folders),
+- Task bar: a dot under each open app, red under the focused one (`widgets/tasks.svg`).
+- Window decoration (square frame, red close dot, red underline on the active title; inactive windows dimmed), Plasma theme, colour scheme, icons (every app is a white line glyph on a dark round plate — Tabler outline icons, MIT, plus a few hand-drawn; grey Papirus folders),
   wallpaper, kitty / zsh / starship / fastfetch, Zen browser.
 - Lock screen, logout screen (dot clock, round buttons), dotted volume/brightness OSD, Alt+Tab switcher, splash,
-  boot splash (Plymouth), boot menu (GRUB) and login screen.
+  boot splash (Plymouth: TULU lights up dot by dot), boot menu (GRUB) and login screen.
 - **Glyph Matrix** card: a 25×25 dot display that shows the clock, a music wave, charging or a 25-minute timer
   (click to switch).
 - **Glyph edge light** (`glyph/`): a thin strip above the bar flashes yellow when the charger is plugged in and white
   when a long task finishes (any script can call `org.duman.Glyph.Flash done`).
-- **Duman-Cursors**: white outline cursors with red busy dots (`cursors/build.py`, installed to `~/.icons`).
+- **Duman-Cursors**: black cursors with a white outline, a red tip and red busy dots (`cursors/build.py`, installed to `~/.icons`).
 
 ![Duman desktop](docs/screenshots/desktop.png)
 
