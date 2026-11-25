@@ -37,7 +37,7 @@ PlasmoidItem {
             spacing: 0
             Label { text: root.area || "Weather" }
             Text {
-                text: root.cur ? root.cur.temp_C + "°" : "--°"
+                text: root.cur ? String(Math.round(Number(root.cur.temp_C))) + "°" : "--°"   // String(-0) is "0"
                 color: c.text
                 font.family: Theme.dot
                 font.weight: Font.Black

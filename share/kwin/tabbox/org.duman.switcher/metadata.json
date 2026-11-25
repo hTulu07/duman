@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [{ "Name": "Hüseyin Tülü" }],
+        "Description": "Duman: round line-icon plates, red ring on the selected window",
+        "Id": "org.duman.switcher",
+        "License": "GPL-2.0-or-later",
+        "Name": "Duman",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -64,6 +64,10 @@ kw kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae
 kw kwinrc org.kde.kdecoration2 theme __aurorae__svg__Duman
 kw kwinrc org.kde.kdecoration2 ButtonsOnLeft ""
 kw kwinrc org.kde.kdecoration2 ButtonsOnRight "IAX"
+# Alt+Tab: Duman window switcher
+mkdir -p ~/.local/share/kwin/tabbox
+ln -sfn "$REPO/share/kwin/tabbox/org.duman.switcher" ~/.local/share/kwin/tabbox/org.duman.switcher
+kw kwinrc TabBox LayoutName org.duman.switcher
 kw kdeglobals General font "Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 kw kdeglobals General menuFont "Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 kw kdeglobals General toolBarFont "Space Grotesk,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
