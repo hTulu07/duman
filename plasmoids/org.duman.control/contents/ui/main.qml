@@ -31,6 +31,9 @@ PlasmoidItem {
         run("mkdir -p \"$HOME/.cache/duman\" && echo " + notifications.count + " > \"$HOME/.cache/duman/notifications\"");
     }
     Component.onCompleted: publishCount()
+
+    // Duman notification cards (replace Plasma's popups; see NotificationCards.qml)
+    NotificationCards { settings: notifSettings }
     compactRepresentation: MouseArea {
         id: pill
         hoverEnabled: true

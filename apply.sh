@@ -132,6 +132,8 @@ qdbus-qt6 org.kde.KWin /KWin reconfigure >/dev/null || true
 
 # Glyph edge light (charging / long task finished); scripts call it over D-Bus
 bash glyph/install.sh
+# notification cards: hide Plasma's normal popups (the bar's control applet draws Duman cards instead)
+bash notify/install.sh
 
 # ── 6. layout ────────────────────────────────────────────────────────────────
 if [[ "${1:-}" != "--no-layout" ]]; then

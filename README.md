@@ -13,7 +13,9 @@ black square cards, red `#d71921` with yellow `#ffc300`, dot-matrix numbers (Dot
 - Task bar: a dot under each open app, red under the focused one (`widgets/tasks.svg`).
 - Window decoration (square frame, red close dot, red underline on the active title; inactive windows dimmed), Plasma theme, colour scheme, icons (every app is a white line glyph on a dark round plate — Tabler outline icons, MIT, plus a few hand-drawn; grey Papirus folders),
   wallpaper, kitty / zsh / starship / fastfetch, Zen browser.
-- Lock screen, logout screen (dot clock, round buttons), dotted volume/brightness OSD, Alt+Tab switcher, splash,
+- **Notification cards**: light grey Duman cards in the top-right corner replace Plasma's popups (a KWin rule,
+  `notify/install.sh`, hides the normal ones; critical ones keep Plasma's popup; `--remove` undoes it).
+- Lock screen (with battery / notifications / song chips), logout screen (dot clock, round buttons), dotted volume/brightness OSD, Alt+Tab switcher, splash,
   boot splash (Plymouth: TULU lights up dot by dot), boot menu (GRUB) and login screen.
 - **Glyph Matrix** card: a 25×25 dot display that shows the clock, a music wave, charging or a 25-minute timer
   (click to switch).

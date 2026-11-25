@@ -60,6 +60,7 @@ gsettings set org.gnome.desktop.interface icon-theme Fedora-Mac 2>/dev/null || t
 gsettings set org.gnome.desktop.interface font-name 'Inter 10' 2>/dev/null || true
 
 bash "$HERE/glyph/install.sh" --remove >/dev/null 2>&1 || true
+bash "$HERE/notify/install.sh" --remove >/dev/null 2>&1 || true
 rm -f "$HOME/.icons/Duman-Cursors" "$HOME/.local/share/kwin/tabbox/org.duman.switcher"
 qdbus-qt6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 systemctl --user reset-failed plasma-plasmashell.service 2>/dev/null
