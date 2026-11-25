@@ -12,4 +12,5 @@ d.addWidget("org.duman.widget.battery", x0, 16, 176, 176);
 d.addWidget("org.duman.widget.weather", x0 + 176, 16, 176, 176);
 d.addWidget("org.duman.widget.system", x0, 192, 352, 176);
 d.addWidget("org.duman.widget.nowplaying", x0, 368, 352, 176);
+d.addWidget("org.duman.widget.matrix", x0, 544, 352, 352);
 print("widgets on desktop " + d.id);

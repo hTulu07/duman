@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Hüseyin Tülü"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "25x25 dot display: clock, music wave, charging, 25 min timer",
+        "Icon": "preferences-desktop",
+        "Id": "org.duman.widget.matrix",
+        "License": "MIT",
+        "Name": "Duman Glyph Matrix",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
