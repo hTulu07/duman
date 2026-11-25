@@ -103,6 +103,41 @@ def aurorae():
         "X-Plasma-API=javascript\nX-Plasma-MainScript=decoration.svg\n")
 
 
+TASK_W = 60          # measured width of one task cell in the 52 px bar; corners fill all but the 6 px dot slot
+TASK_DOTS = {        # state: (colour, dot radius) — a dot under the icon instead of Breeze's highlight box
+    "normal": (P["dim"], 2), "hover": (P["text"], 2), "focus": (P["accent"], 3),
+    "attention": (P["yellow"], 2.5), "minimized": (P["muted"], 2),
+}
+
+
+def tasks_svg():
+    """widgets/tasks.svg: a transparent 9-slice per state whose stretched bottom middle holds one dot.
+    Corners are (TASK_W - 6) / 2 wide so the 6 px middle is not stretched in a normal cell; the hint-*-margin
+    elements keep the icon area large. Progress is a thin yellow line along the bottom."""
+    side, mid, h_top, h_bot, n = (TASK_W - 6) // 2, 6, 2, 16, 4
+    parts, x = [], 0
+
+    def piece(gid, w, h, body=""):
+        nonlocal x
+        parts.append(f'<g id="{gid}" transform="translate({x},0)"><rect width="{w}" height="{h}" fill="none"/>{body}</g>')
+        x += w + 4
+
+    def frame(prefix, bottom_body):
+        piece(f"{prefix}-topleft", side, h_top); piece(f"{prefix}-top", mid, h_top); piece(f"{prefix}-topright", side, h_top)
+        piece(f"{prefix}-left", side, n); piece(f"{prefix}-center", mid, n); piece(f"{prefix}-right", side, n)
+        piece(f"{prefix}-bottomleft", side, h_bot); piece(f"{prefix}-bottom", mid, h_bot, bottom_body)
+        piece(f"{prefix}-bottomright", side, h_bot)
+        for k, (w, h) in {"left": (2, 1), "right": (2, 1), "top": (1, 2), "bottom": (1, 8)}.items():
+            piece(f"{prefix}-hint-{k}-margin", w, h)
+        piece(f"{prefix}-hint-stretch-borders", 1, 1)
+
+    for loc in ("", "south-"):          # the task manager asks for "south-<state>" on a bottom panel
+        for state, (colour, r) in TASK_DOTS.items():
+            frame(loc + state, f'<circle cx="3" cy="5" r="{r}" fill="{colour}"/>')   # ~11 px above the screen edge
+        frame(loc + "progress", f'<rect x="0" y="9" width="{mid}" height="2" fill="{P["yellow"]}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{x}" height="12">' + "".join(parts) + "</svg>")
+
+
 def desktoptheme():
     """Breeze SVGs (inherited from 'default') painted with the Duman colors."""
     shutil.rmtree(DTH, ignore_errors=True)
@@ -112,6 +147,9 @@ def desktoptheme():
             "X-Plasma-API-Minimum-Version": "6.0", "X-Plasma-Theme": {"FallbackTheme": "default"}}
     json.dump(meta, open(os.path.join(DTH, "metadata.json"), "w"), indent=4, ensure_ascii=False)
     shutil.copy(os.path.join(ROOT, "build", "Duman.colors"), os.path.join(DTH, "colors"))
+    os.makedirs(os.path.join(DTH, "widgets"), exist_ok=True)
+    with open(os.path.join(DTH, "widgets", "tasks.svg"), "w") as f:
+        f.write(tasks_svg())
     open(os.path.join(DTH, "plasmarc"), "w").write("[ContrastEffect]\nenabled=true\ncontrast=0.3\nintensity=1.4\nsaturation=1.2\n\n"
                                                    "[AdaptiveTransparency]\nenabled=true\n")
 

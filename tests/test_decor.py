@@ -49,5 +49,16 @@ class DecorTest(unittest.TestCase):
         self.assertNotIn("#d71921", g("decoration-inactive-top"))
 
 
+    def test_task_dots(self):
+        import decor
+        decor.desktoptheme()
+        s = open(os.path.join(decor.DTH, "widgets", "tasks.svg")).read()
+        for state in ("normal", "focus", "hover", "attention", "minimized"):
+            self.assertIn(f'id="{state}-bottom"', s)
+            self.assertIn(f'id="{state}-hint-left-margin"', s)
+        focus = re.search(r'<g id="focus-bottom"[^>]*>(.*?)</g>', s).group(1)
+        self.assertIn("#d71921", focus)
+
+
 if __name__ == "__main__":
     unittest.main()
