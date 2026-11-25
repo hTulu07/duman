@@ -1,7 +1,14 @@
 import os, re, sys, unittest
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-sys.path.insert(0, os.path.join(ROOT, "icons"))
+import importlib.util
+
+
+def load_build():
+    spec = importlib.util.spec_from_file_location("duman_icons_build", os.path.join(ROOT, "icons", "build.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def saturated(svg):
@@ -16,7 +23,7 @@ class IconsTest(unittest.TestCase):
     """Every app icon is a white line glyph on a dark round plate (Tabler outline set + a few hand-drawn)."""
     @classmethod
     def setUpClass(cls):
-        import build
+        build = load_build()
         cls.b = build
         build.main()
         cls.apps = os.path.join(build.OUT, "scalable", "apps")

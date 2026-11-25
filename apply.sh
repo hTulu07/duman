@@ -39,6 +39,7 @@ echo "Building theme files"
 python3 theme/generate.py
 [[ -f "$HOME/Pictures/Wallpapers/duman.png" ]] || python3 wallpaper/make.py
 python3 icons/build.py
+QT_QPA_PLATFORM=offscreen python3 cursors/build.py >/dev/null
 python3 theme/decor.py
 python3 terminal/build.py
 python3 widgets/build.py
@@ -58,7 +59,9 @@ echo "Applying the look"
 plasma-apply-colorscheme Duman >/dev/null || true
 plasma-apply-desktoptheme Duman >/dev/null || true
 /usr/libexec/plasma-changeicons Duman 2>/dev/null || true
-plasma-apply-cursortheme breeze_cursors >/dev/null 2>&1 || true
+# cursors: KDE only lists cursor themes from ~/.icons and /usr/share/icons
+mkdir -p ~/.icons && ln -sfn "$REPO/cursors/Duman-Cursors" ~/.icons/Duman-Cursors
+plasma-apply-cursortheme Duman-Cursors >/dev/null 2>&1 || true
 kw() { kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"; }
 kw kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae
 kw kwinrc org.kde.kdecoration2 theme __aurorae__svg__Duman
@@ -123,6 +126,9 @@ done
 rm -f "$FF_CHROME/userChrome.css"   # Mac traffic lights in Firefox
 
 qdbus-qt6 org.kde.KWin /KWin reconfigure >/dev/null || true
+
+# Glyph edge light (charging / long task finished); scripts call it over D-Bus
+bash glyph/install.sh
 
 # ── 6. layout ────────────────────────────────────────────────────────────────
 if [[ "${1:-}" != "--no-layout" ]]; then

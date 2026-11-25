@@ -10,7 +10,13 @@ black square cards, red `#d71921` with yellow `#ffc300`, dot-matrix numbers (Dot
   that pulses while music plays; the pill's dot blinks when a notification arrives.
 - Window decoration (square frame, red close dot), Plasma theme, colour scheme, icons (every app is a white line glyph on a dark round plate — Tabler outline icons, MIT, plus a few hand-drawn; grey Papirus folders),
   wallpaper, kitty / zsh / starship / fastfetch, Zen browser.
-- Lock screen, splash, boot splash (Plymouth), boot menu (GRUB) and login screen.
+- Lock screen, logout screen (dot clock, round buttons), dotted volume/brightness OSD, Alt+Tab switcher, splash,
+  boot splash (Plymouth), boot menu (GRUB) and login screen.
+- **Glyph Matrix** card: a 25×25 dot display that shows the clock, a music wave, charging or a 25-minute timer
+  (click to switch).
+- **Glyph edge light** (`glyph/`): a thin strip above the bar flashes yellow when the charger is plugged in and white
+  when a long task finishes (any script can call `org.duman.Glyph.Flash done`).
+- **Duman-Cursors**: white outline cursors with red busy dots (`cursors/build.py`, installed to `~/.icons`).
 
 ![Duman desktop](docs/screenshots/desktop.png)
 
@@ -40,7 +46,7 @@ python3 system/build.py && pkexec bash system/install.sh   # boot splash, boot m
 ## Tests
 
 ```bash
-python3 -m unittest tests/test_generate.py tests/test_decor.py tests/test_wallpaper.py tests/test_icons.py
+python3 -m unittest tests/test_generate.py tests/test_decor.py tests/test_wallpaper.py tests/test_icons.py tests/test_cursors.py
 bash tests/test_backup_path.sh && bash tests/test_restore.sh
 ```
 
