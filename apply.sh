@@ -71,6 +71,9 @@ kw kwinrc org.kde.kdecoration2 ButtonsOnRight "IAX"
 mkdir -p ~/.local/share/kwin/tabbox
 ln -sfn "$REPO/share/kwin/tabbox/org.duman.switcher" ~/.local/share/kwin/tabbox/org.duman.switcher
 kw kwinrc TabBox LayoutName org.duman.switcher
+# inactive windows slightly dimmed (the active one has the red title underline)
+kw kwinrc Plugins diminactiveEnabled true
+kw kwinrc Effect-diminactive Strength 18
 kw kdeglobals General font "Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 kw kdeglobals General menuFont "Space Grotesk,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 kw kdeglobals General toolBarFont "Space Grotesk,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"

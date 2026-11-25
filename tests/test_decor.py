@@ -40,5 +40,14 @@ class DecorTest(unittest.TestCase):
             self.assertNotIn(" A", g, gid)
 
 
+    def test_active_title_has_red_line(self):
+        # a red dot in the corner piece gets squeezed to the border width by Aurorae, so only the underline is used
+        s = self.read("decoration.svg")
+        g = lambda gid: re.search(r'<g id="%s"[^>]*>(.*?)</g>' % gid, s).group(1)
+        self.assertIn('fill="#d71921"', g("decoration-top"))
+        self.assertNotIn("#d71921", g("decoration-inactive-topleft"))
+        self.assertNotIn("#d71921", g("decoration-inactive-top"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -13,7 +13,7 @@ AUR = os.path.join(ROOT, "share", "aurorae", "themes", "Duman")
 DTH = os.path.join(ROOT, "share", "desktoptheme", "Duman")
 
 FRAME_MAP = {"#263142": P["line2"], "#1c2430": P["line"], "#141a24": P["window"],
-             "#0f141c": P["window"], "#0a0e13": P["line"]}
+             "#0f141c": P["window"], "#0a0e13": P["accent"]}   # last: active title underline = red
 
 BAR = '<rect x="4" y="10" width="14" height="2" rx="1" fill="{c}"/>'
 GLYPHS = {
